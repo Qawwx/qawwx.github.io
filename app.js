@@ -15,19 +15,26 @@ function amazonLink(asin) {
 function cardHTML(p) {
   const badge = p.badge ? `<span class="badge">${p.badge}</span>` : "";
   const old = p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : "";
+  
+  // Yahan hum product.html par link bana rahe hain (id ke sath)
+  const detailLink = `product.html?id=${p.id}`;
+
   return `
     <article class="product-card">
       ${badge}
-      <a href="${amazonLink(p.asin)}" target="_blank" rel="noopener" class="card-img">
+      <a href="${detailLink}" class="card-img">
         <img src="${p.image}" alt="${p.name}" loading="lazy">
       </a>
       <div class="card-body">
-        <h3 class="card-title">${p.name}</h3>
+        <a href="${detailLink}" style="text-decoration:none; color:inherit;">
+          <h3 class="card-title">${p.name}</h3>
+        </a>
         <div class="rating">★ ${p.rating}</div>
         <div class="price-row">
           <span class="price">${p.price}</span>
           ${old}
         </div>
+        <!-- Buy button direct Amazon par jayega -->
         <a class="buy-btn" href="${amazonLink(p.asin)}" target="_blank" rel="noopener">
           Buy on Amazon
         </a>
