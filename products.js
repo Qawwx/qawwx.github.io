@@ -1,5 +1,5 @@
 const PRODUCTS = [
-  // --- PHONES ---
+  // --- PHONES (1-6) ---
   {
     id: 1, name: "Apple iPhone 17 Pro Max 256GB", category: "phone", price: "AED 5,098", oldPrice: "AED 5,999", rating: 4.9, badge: "Hot", deal: true, asin: "B0FQFHZF6L",
     image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=600&q=80",
@@ -34,7 +34,7 @@ const PRODUCTS = [
   },
   {
     id: 5, name: "Xiaomi 18 Pro Max", category: "phone", price: "AED 3,499", oldPrice: "AED 3,899", rating: 4.7, badge: "Flagship", deal: false, asin: "B0GYRKS878",
-    image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1585060544812-6b45742d762f?auto=format&fit=crop&w=600&q=80",
     description: "Xiaomi's latest flagship with a 2.9-inch rear AMOLED display.",
     features: ["6.9-inch AMOLED", "Snapdragon 8 Elite", "Dual 200MP cameras", "7050mAh battery"],
     pros: ["Unique rear display", "Massive battery", "Great cameras"],
@@ -49,7 +49,7 @@ const PRODUCTS = [
     cons: ["Very expensive", "Heavy"]
   },
 
-  // --- LAPTOPS ---
+  // --- LAPTOPS (7-12) ---
   {
     id: 7, name: "Apple MacBook Air 13 (M5, 2026)", category: "laptop", price: "AED 4,799", oldPrice: "AED 5,299", rating: 4.8, badge: "New Chip", deal: false, asin: "B0D5LQ1Z8X",
     image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80",
@@ -76,7 +76,7 @@ const PRODUCTS = [
   },
   {
     id: 10, name: "HP OmniBook Ultra 14", category: "laptop", price: "AED 4,299", oldPrice: "AED 4,899", rating: 4.8, badge: "Best Overall", deal: false, asin: "B0C5J8K2L9",
-    image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=600&q=80",
     description: "CNET's favorite laptop of 2026. Exceptional battery life.",
     features: ["14-inch 3K OLED", "Intel Core Ultra", "35-hour battery", "AI features"],
     pros: ["Incredible battery", "Beautiful OLED", "Fast"],
@@ -92,14 +92,14 @@ const PRODUCTS = [
   },
   {
     id: 12, name: "Apple MacBook Neo", category: "laptop", price: "AED 2,199", oldPrice: "AED 2,499", rating: 4.7, badge: "Budget Mac", deal: true, asin: "B0D5LQ1Z8X",
-    image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=600&q=80",
     description: "The cheapest MacBook ever made. Perfect for students.",
     features: ["13-inch Retina", "A18 Pro chip", "Touch ID", "13+ hours battery"],
     pros: ["Affordable Mac", "Colorful design", "Great for students"],
     cons: ["Not for heavy work", "Limited RAM"]
   },
 
-  // --- AUDIO ---
+  // --- AUDIO (13-19) ---
   {
     id: 13, name: "Sony WH-1000XM6 Headphones", category: "audio", price: "AED 1,117", oldPrice: "AED 1,699", rating: 4.4, badge: "Best ANC", deal: true, asin: "B0F3PQHWTZ",
     image: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=600&q=80",
@@ -150,14 +150,14 @@ const PRODUCTS = [
   },
   {
     id: 19, name: "Google Pixel Buds Pro 2", category: "audio", price: "AED 799", oldPrice: "AED 949", rating: 4.7, badge: "Android Pick", deal: true, asin: "B0BDHWDR12",
-    image: "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80",
     description: "The best premium earbuds for Android users with Gemini integration.",
     features: ["Tensor chip", "Gemini", "IP54 water", "12-hour battery"],
     pros: ["Great for Android", "Excellent ANC", "Comfortable"],
     cons: ["Limited on iOS", "Average battery"]
   },
 
-  // --- SSD & STORAGE ---
+  // --- SSD & STORAGE (20-27) ---
   {
     id: 20, name: "Samsung 990 Pro 1TB NVMe SSD", category: "ssd", price: "AED 890", oldPrice: "AED 997", rating: 4.8, badge: "Best Seller", deal: true, asin: "B0BHJF2VRN",
     image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80",
@@ -184,7 +184,7 @@ const PRODUCTS = [
   },
   {
     id: 23, name: "WD_BLACK SN8100 2TB SSD", category: "ssd", price: "AED 1,099", oldPrice: "AED 1,299", rating: 4.8, badge: "Low Heat", deal: false, asin: "B0B7CKVCCV",
-    image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1574060701523-4932411f90f8?auto=format&fit=crop&w=600&q=80",
     description: "WD's flagship PCIe 5.0 SSD with excellent efficiency.",
     features: ["PCIe 5.0", "14,900 MB/s", "Low heat", "5-year warranty"],
     pros: ["Fast and efficient", "Good for ITX", "Reliable"],
@@ -192,7 +192,7 @@ const PRODUCTS = [
   },
   {
     id: 24, name: "Crucial T705 2TB PCIe 5.0 SSD", category: "ssd", price: "AED 899", oldPrice: "AED 1,099", rating: 4.8, badge: "Value", deal: true, asin: "B0B25LQQPC",
-    image: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1563770660941-10a63607753a?auto=format&fit=crop&w=600&q=80",
     description: "One of the best-performing PCIe 5.0 SSDs, now priced lower.",
     features: ["PCIe 5.0", "14,500 MB/s", "AES 256-bit", "5-year warranty"],
     pros: ["Great performance", "Good value", "Reliable"],
@@ -200,7 +200,7 @@ const PRODUCTS = [
   },
   {
     id: 25, name: "Samsung 990 EVO Plus 4TB SSD", category: "ssd", price: "AED 1,499", oldPrice: "AED 1,799", rating: 4.8, badge: "Massive", deal: false, asin: "B0B7CMZ3QH",
-    image: "https://images.unsplash.com/photo-1601737487795-dab272f52420?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1602526432604-029a709e131c?auto=format&fit=crop&w=600&q=80",
     description: "Massive 4TB capacity for gamers who need space.",
     features: ["4TB capacity", "7,250 MB/s", "PCIe 4.0/5.0", "5-year warranty"],
     pros: ["Huge capacity", "Fast enough", "Reliable"],
@@ -208,7 +208,7 @@ const PRODUCTS = [
   },
   {
     id: 26, name: "Samsung T7 Shield 1TB Portable SSD", category: "ssd", price: "AED 329", oldPrice: "AED 449", rating: 4.8, badge: "Rugged", deal: true, asin: "B09VLHTQZ7",
-    image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=600&q=80",
     description: "A durable, fast, and portable SSD that survives drops.",
     features: ["IP65 rated", "1050 MB/s", "Rubberized", "AES 256-bit"],
     pros: ["Very durable", "Fast", "Good software"],
@@ -216,14 +216,14 @@ const PRODUCTS = [
   },
   {
     id: 27, name: "SanDisk Extreme PRO 128GB SDXC", category: "ssd", price: "AED 149", oldPrice: "AED 199", rating: 4.8, badge: "Essential", deal: true, asin: "B08GY9NYRM",
-    image: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=600&q=80",
     description: "The gold standard for photographers with fast speeds.",
     features: ["200MB/s read", "UHS-I V30", "Shock proof", "4K/8K ready"],
     pros: ["Very reliable", "Fast", "Perfect for 4K"],
     cons: ["Needs good reader"]
   },
 
-  // --- ACCESSORIES & GAMING ---
+  // --- ACCESSORIES & GAMING (28-40) ---
   {
     id: 28, name: "Anker 737 Power Bank 24,000mAh", category: "accessories", price: "AED 269", oldPrice: "AED 399", rating: 4.6, badge: "Powerhouse", deal: true, asin: "B09VPHVT2Z",
     image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80",
@@ -290,42 +290,4 @@ const PRODUCTS = [
   },
   {
     id: 36, name: "Apple Watch Ultra 3", category: "accessories", price: "AED 3,199", oldPrice: "AED 3,499", rating: 4.9, badge: "Ultimate", deal: true, asin: "B0CHX3QBCH",
-    image: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=600&q=80",
-    description: "The most rugged Apple Watch with 36-hour battery.",
-    features: ["Titanium", "36-hour battery", "Dual GPS", "100m water"],
-    pros: ["Bright display", "Great battery", "Rugged"],
-    cons: ["Very expensive", "Bulky"]
-  },
-  {
-    id: 37, name: "Samsung Galaxy Watch 9", category: "accessories", price: "AED 1,099", oldPrice: "AED 1,299", rating: 4.7, badge: "Android", deal: false, asin: "B0C7K6N8P3",
-    image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80",
-    description: "Samsung's best smartwatch with advanced health tracking.",
-    features: ["AMOLED", "Health tracking", "40-hour battery", "Wear OS"],
-    pros: ["Great for Android", "Bright", "Comprehensive"],
-    cons: ["Average battery", "Samsung needed"]
-  },
-  {
-    id: 38, name: "Google Pixel Watch 5", category: "accessories", price: "AED 1,399", oldPrice: "AED 1,599", rating: 4.6, badge: "Health", deal: true, asin: "B0C7K6N8P3",
-    image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80",
-    description: "Google's smartwatch with advanced health alerts.",
-    features: ["Actua display", "40-hour battery", "Health alerts", "Google integration"],
-    pros: ["Unique health", "Clean design", "Pixel integration"],
-    cons: ["Bubbly design", "Android only"]
-  },
-  {
-    id: 39, name: "Apple Watch Series 12", category: "accessories", price: "AED 1,699", oldPrice: "AED 1,999", rating: 4.9, badge: "Best Watch", deal: true, asin: "B0CHX3QBCH",
-    image: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=600&q=80",
-    description: "Apple's latest smartwatch with tougher Ceramic Shield.",
-    features: ["Ceramic Shield", "2-day battery", "Sleep apnea", "Siri AI"],
-    pros: ["Best smartwatch", "Durable", "Health tracking"],
-    cons: ["Expensive", "iPhone only"]
-  },
-  {
-    id: 40, name: "Oura Ring 5", category: "accessories", price: "AED 1,899", oldPrice: "AED 2,199", rating: 4.7, badge: "Discreet", deal: false, asin: "B09VPHVT2Z",
-    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80",
-    description: "The best sleep and recovery tracker in a ring.",
-    features: ["Sleep tracking", "Recovery", "Heart rate", "7-day battery"],
-    pros: ["Discreet", "Excellent sleep", "Long battery"],
-    cons: ["Subscription", "Expensive"]
-  }
-];
+    image: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto
