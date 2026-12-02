@@ -9,12 +9,10 @@ const filterBtns = document.querySelectorAll(".filter-btn");
 let activeCat = "all";
 let searchTerm = "";
 
-// Amazon Link Generator
 function amazonLink(asin) {
   return `https://www.amazon.ae/dp/${asin}?tag=${AFFILIATE_TAG}`;
 }
 
-// Card Design
 function cardHTML(p) {
   const badge = p.badge ? `<span class="badge">${p.badge}</span>` : "";
   const old = p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : "";
@@ -43,20 +41,26 @@ function cardHTML(p) {
   `;
 }
 
-// Main Render Function
 function render() {
-  if (!grid) return; // Safety check
+  if (!grid) return;
   
+  // Filter Logic (Search aur Category dono handle karta hai)
   const filtered = PRODUCTS.filter(p => {
-    const matchCat = activeCat === "all" || p.category === activeCat;
-    const matchSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase());
+    const pCat = p.category ? p.category.toLowerCase().trim() : "";
+    const currentCat = activeCat.toLowerCase().trim();
+    const matchCat = currentCat === "all" || pCat === currentCat;
+    
+    const pName = p.name ? p.name.toLowerCase() : "";
+    const matchSearch = pName.includes(searchTerm.toLowerCase());
+    
     return matchCat && matchSearch;
   });
 
+  // Products ko screen par render karna
   grid.innerHTML = filtered.map(cardHTML).join("");
   if (noResults) noResults.style.display = filtered.length ? "none" : "block";
 
-  // Deals section ko hide/show karna
+  // Deals Section ko manage karna
   if (dealsSection) {
     if (activeCat !== "all" || searchTerm !== "") {
       dealsSection.style.display = "none";
@@ -70,7 +74,7 @@ function render() {
   }
 }
 
-// Filter Buttons Click Logic
+// Filter Buttons par click ka event
 filterBtns.forEach(btn => {
   btn.addEventListener("click", () => {
     filterBtns.forEach(b => b.classList.remove("active"));
@@ -78,7 +82,7 @@ filterBtns.forEach(btn => {
     activeCat = btn.dataset.cat;
     render();
     
-    // SCROLL FIX: Jab filter click ho, toh page products tak scroll ho jaye
+    // Filter click karne par smooth scroll
     const productSection = document.getElementById("products");
     if (productSection) {
       productSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -86,7 +90,7 @@ filterBtns.forEach(btn => {
   });
 });
 
-// Search Logic
+// Search bar mein type karne ka event
 if (searchInput) {
   searchInput.addEventListener("input", e => {
     searchTerm = e.target.value;
@@ -94,5 +98,5 @@ if (searchInput) {
   });
 }
 
-// Pehli baar load karo
+// Shuru mein load karna
 render();
