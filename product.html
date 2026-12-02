@@ -16,6 +16,7 @@
   .price { font-size: 2rem; color: #e11d48; font-weight: bold; margin-right: 10px; }
   .old-price { font-size: 1.2rem; color: #999; text-decoration: line-through; }
   .section-title { font-size: 1.3rem; color: #111; margin: 25px 0 15px 0; border-bottom: 2px solid #f1f3f5; padding-bottom: 8px; }
+  .desc-text { color: #4b5563; font-size: 1.05rem; line-height: 1.6; margin-bottom: 20px; }
   .list-group { list-style: none; padding: 0; margin: 0; }
   .list-group li { padding: 8px 0 8px 25px; position: relative; font-size: 1.05rem; color: #444; border-bottom: 1px solid #f8f9fa; }
   .list-group.features li::before { content: '✅'; position: absolute; left: 0; top: 8px; font-size: 0.9rem; }
@@ -29,11 +30,8 @@
   .pc-box .list-group li { border-bottom: none; padding-bottom: 5px; padding-top: 5px; }
   .pros-box .list-group li::before { content: '✔'; color: #166534; position: absolute; left: 0; font-weight: bold; }
   .cons-box .list-group li::before { content: '✖'; color: #991b1b; position: absolute; left: 0; font-weight: bold; }
-  
-  /* Buy Button Design */
   .buy-sticky { background: #111; color: white; padding: 18px 30px; border-radius: 8px; text-decoration: none; font-size: 1.2rem; font-weight: bold; display: block; text-align: center; transition: 0.2s; margin-top: 30px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
   .buy-sticky:hover { background: #4c1d95; transform: translateY(-2px); }
-  
   @media (max-width: 768px) {
     .product-image-box { position: relative; top: 0; }
     .product-info-box h1 { font-size: 1.6rem; }
@@ -54,9 +52,7 @@
   </div>
 </header>
 
-<div id="productContainer" class="product-detail">
-  <!-- Data will load here dynamically -->
-</div>
+<div id="productContainer" class="product-detail"></div>
 
 <footer class="site-footer">
   <div class="container">
@@ -66,15 +62,12 @@
 
 <script src="products.js"></script>
 <script>
-  // URL se ID nikalna
   const urlParams = new URLSearchParams(window.location.search);
   const productId = parseInt(urlParams.get('id'));
   const container = document.getElementById('productContainer');
 
   if (productId) {
-    // products.js se product dhoondna
     const product = PRODUCTS.find(p => p.id === productId);
-    
     if (product) {
       document.title = product.name + " — QAWWX";
       const amazonUrl = `https://www.amazon.ae/dp/${product.asin}?tag=qawwx-21`;
@@ -82,6 +75,8 @@
       const featuresHTML = product.features.map(f => `<li>${f}</li>`).join('');
       const prosHTML = product.pros.map(p => `<li>${p}</li>`).join('');
       const consHTML = product.cons.map(c => `<li>${c}</li>`).join('');
+      // Agar description nahi hai toh default text dikhao
+      const descText = product.description || "Detailed specifications and features for this product.";
 
       container.innerHTML = `
         <div class="product-image-box">
@@ -95,10 +90,11 @@
             <span class="old-price">${product.oldPrice}</span>
           </div>
 
+          <h2 class="section-title">About This Item</h2>
+          <p class="desc-text">${descText}</p>
+
           <h2 class="section-title">Key Features</h2>
-          <ul class="list-group features">
-            ${featuresHTML}
-          </ul>
+          <ul class="list-group features">${featuresHTML}</ul>
 
           <h2 class="section-title">Pros & Cons</h2>
           <div class="pros-cons">
@@ -112,7 +108,6 @@
             </div>
           </div>
           
-          <!-- Ab sirf ek hi Buy button niche hoga -->
           <a href="${amazonUrl}" target="_blank" rel="noopener" class="buy-sticky">
             🛒 Buy on Amazon
           </a>
