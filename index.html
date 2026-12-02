@@ -627,5 +627,19 @@ safe(function(){
 });
 })();
 </script>
+<script>
+(function(){
+ function slug(t){return (t||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+ document.querySelectorAll("#grid .pcard").forEach(function(c){
+  var id=slug(c.getAttribute("data-t"));
+  var tile=c.querySelector(".tile"),h3=c.querySelector("h3");
+  [tile,h3].forEach(function(el){
+   if(!el)return;
+   el.style.cursor="pointer";
+   el.addEventListener("click",function(){location.href="product.html?p="+id});
+  });
+ });
+})();
+</script>
 </body>
 </html>
