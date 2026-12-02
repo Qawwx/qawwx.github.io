@@ -1,63 +1,165 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QAWWX — Smart Buying Guides & Deals</title>
-<meta name="description" content="QAWWX brings you honest buying guides, comparisons and the best Amazon deals in UAE.">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QAWWX | UAE Tech Store — Curated Picks & Amazon Deals</title>
+<meta name="description" content="QAWWX curates the best tech in the UAE. Full specs, verdicts and direct Amazon.ae buy links.">
+<meta name="theme-color" content="#f6f4ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b3df0'/%3E%3Ctext x='32' y='45' font-family='Segoe UI,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--surf:#fff;--surf2:#fbf9f3;--line:#e5dfcf;--txt:#171a2e;--body:#3a4060;--mut:#646b8d;--violet:#5b3df0;--cyan:#0e7490;--amber:#b45309;--lime:#3f6212;--pink:#be185d;--grad:linear-gradient(120deg,#5b3df0,#0e9aa8 55%,#4d7c0f);--hot:linear-gradient(120deg,#d97706,#be185d);--plate:linear-gradient(140deg,#eef0ff,#e6f6f4)}
+html[data-theme=dark]{--bg:#10162b;--surf:#171f3a;--surf2:#1d2747;--line:#2b3760;--txt:#eef1ff;--body:#c6cdea;--mut:#8d97c0;--violet:#8b74ff;--cyan:#39d3ee;--amber:#ffb020;--lime:#a3e635;--pink:#ff5c9d;--grad:linear-gradient(120deg,#8b74ff,#39d3ee 55%,#a3e635);--hot:linear-gradient(120deg,#ffb020,#ff5c9d);--plate:linear-gradient(140deg,#1d2747,#16203c)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,'Segoe UI',system-ui,sans-serif;line-height:1.65}
+h1,h2,h3,h4,.logo,th{font-family:'Space Grotesk','Segoe UI',sans-serif;letter-spacing:-.02em;line-height:1.25}
+a{color:var(--cyan);text-decoration:none}
+::selection{background:var(--violet);color:#fff}
+header{position:sticky;top:0;z-index:60;background:var(--surf);border-bottom:1px solid var(--line)}
+.nav{max-width:1220px;margin:0 auto;padding:0 18px;height:60px;display:flex;align-items:center;gap:12px}
+.logo{font-size:1.25rem;font-weight:700;letter-spacing:.18em;color:var(--txt);display:flex;align-items:center;gap:9px}
+.logo i{width:12px;height:12px;border-radius:4px;background:var(--grad)}
+.nav .links{margin-left:auto;display:flex;gap:18px}
+.nav .links a{font-size:.86rem;font-weight:600;color:var(--mut)}
+.nav .links a:hover{color:var(--txt)}
+.icobtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--txt);cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center}
+main{max-width:1220px;margin:0 auto;padding:18px}
+.hero{padding:34px 0 14px}
+.hero h1{font-size:clamp(1.6rem,4vw,2.6rem);margin-bottom:8px}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:.95rem;margin-bottom:18px}
+.searchbar{display:flex;gap:8px;max-width:640px}
+.searchbar input{flex:1;padding:13px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surf);color:var(--txt);font-family:inherit;font-size:.95rem;outline:none}
+.searchbar input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(91,61,240,.12)}
+.searchbar button{padding:0 22px;border:none;border-radius:14px;background:var(--grad);color:#fff;font-weight:700;font-family:inherit;cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.fbtn{padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:var(--surf);color:var(--mut);font-family:inherit;font-size:.83rem;font-weight:600;cursor:pointer;transition:.2s}
+.fbtn:hover{border-color:var(--violet);color:var(--txt)}
+.fbtn.on{background:var(--grad);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin:18px 0 40px}
+.pcard{border:1px solid var(--line);background:var(--surf);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.2s;position:relative}
+.pcard:hover{transform:translateY(-3px);border-color:var(--violet);box-shadow:0 12px 30px rgba(23,26,46,.08)}
+.tile{display:block;aspect-ratio:1;background:var(--plate);overflow:hidden;cursor:pointer}
+.tile img{width:100%;height:100%;object-fit:contain;padding:14px;transition:transform .3s}
+.pcard:hover .tile img{transform:scale(1.05)}
+.badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--grad);color:#fff;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:100px}
+.pbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pbody h3{font-size:.92rem;cursor:pointer}
+.pbody h3:hover{color:var(--violet)}
+.catline{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.prow{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
+.price{font-weight:700;font-size:1rem;color:var(--txt)}
+.old{font-size:.8rem;color:var(--mut);text-decoration:line-through}
+.buybtn{display:block;text-align:center;padding:10px;border-radius:12px;background:var(--hot);color:#fff;font-weight:700;font-size:.85rem;margin-top:8px;transition:.2s}
+.buybtn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.nores{padding:50px 20px;text-align:center;color:var(--mut)}
+footer{border-top:1px solid var(--line);background:var(--surf);padding:22px 18px;text-align:center;font-size:.78rem;color:var(--mut);margin-top:20px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.pbody{padding:10px}.pbody h3{font-size:.82rem}.buybtn{font-size:.78rem;padding:9px}}
+</style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="index.html" class="logo">QAWWX</a>
-    <nav class="nav">
-      <a href="index.html">Home</a>
-      <a href="#deals">Deals</a>
-      <a href="#products">Products</a>
-      <a href="about.html">About</a>
-    </nav>
-  </div>
-</header>
+<header><div class="nav">
+<a class="logo" href="index.html"><i></i>QAWWX</a>
+<div class="links">
+<a href="#store">Store</a>
+<a href="about.html">About</a>
+</div>
+<button class="icobtn" id="theme" type="button" aria-label="Switch theme">☾</button>
+</div></header>
 
+<main>
 <section class="hero">
-  <div class="container">
-    <h1>Smart Buying Guides. Real Deals.</h1>
-    <p>Honest comparisons and hand-picked Amazon UAE deals — all in one place.</p>
-    <div class="search-wrap">
-      <input type="text" id="searchInput" placeholder="Search products, brands, categories...">
-    </div>
-  </div>
+<h1>Smart tech picks for <span>UAE</span>.</h1>
+<p>Honest specs, real verdicts, direct Amazon.ae buy links.</p>
+<div class="searchbar">
+<input type="text" id="search" placeholder="Search products, brands, categories…" autocomplete="off">
+<button type="button" id="searchBtn">Search</button>
+</div>
 </section>
 
-<section class="filters container">
-  <button class="filter-btn active" data-cat="all">All</button>
-  <button class="filter-btn" data-cat="ssd">SSD & Storage</button>
-  <button class="filter-btn" data-cat="phone">Phones</button>
-  <button class="filter-btn" data-cat="laptop">Laptops</button>
-  <button class="filter-btn" data-cat="audio">Audio</button>
-</section>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+<p class="nores" id="nores" hidden>No products match your search.</p>
 
-<section id="products" class="container">
-  <h2 class="section-title">Featured Products</h2>
-  <div id="productGrid" class="product-grid"></div>
-  <p id="noResults" class="no-results" style="display:none;">No products match your search.</p>
-</section>
+<section id="store" style="display:none"></section>
+</main>
 
-<section id="deals" class="container deals-section">
-  <h2 class="section-title">🔥 Today's Deals</h2>
-  <div id="dealsGrid" class="product-grid"></div>
-</section>
-
-<footer class="site-footer">
-  <div class="container">
-    <p>© 2025 QAWWX. As an Amazon Associate we earn from qualifying purchases.</p>
-    <p><a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p>
-  </div>
-</footer>
+<footer>© 2026 QAWWX · Independent tech reviews, Dubai UAE · <a href="mailto:weqawwx@gmail.com">weqawwx@gmail.com</a></footer>
 
 <script src="products.js"></script>
-<script src="app.js"></script>
+<script>
+(function(){
+"use strict";
+var grid=document.getElementById("grid");
+var filters=document.getElementById("filters");
+var search=document.getElementById("search");
+var nores=document.getElementById("nores");
+var activeCat="all";
+var term="";
+
+function slug(s){return (s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+function pdpLink(id){return "product.html?p="+id}
+
+function buildFilters(){
+  var cats=["all"];
+  P.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+  filters.innerHTML=cats.map(function(c){
+    return '<button class="fbtn'+(c==="all"?" on":"")+'" data-cat="'+c+'">'+(c==="all"?"All":c)+'</button>';
+  }).join("");
+  filters.querySelectorAll(".fbtn").forEach(function(b){
+    b.addEventListener("click",function(){
+      filters.querySelectorAll(".fbtn").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on");
+      activeCat=b.getAttribute("data-cat");
+      render();
+    });
+  });
+}
+
+function card(p){
+  var badge=p.badge?'<span class="badge">'+p.badge+'</span>':'';
+  var old=p.oldPrice?'<span class="old">'+p.oldPrice+'</span>':'';
+  var price=p.price?'<span class="price">'+p.price+'</span>':'';
+  return '<article class="pcard">'+
+    badge+
+    '<a class="tile" href="'+pdpLink(p.id)+'"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy"></a>'+
+    '<div class="pbody">'+
+      '<span class="catline">'+p.cat+'</span>'+
+      '<h3 onclick="location.href=\''+pdpLink(p.id)+'\'">'+p.name+'</h3>'+
+      '<div class="prow">'+price+old+'</div>'+
+      '<a class="buybtn" href="'+pdpLink(p.id)+'">View &amp; Buy</a>'+
+    '</div>'+
+  '</article>';
+}
+
+function render(){
+  var list=P.filter(function(p){
+    var okCat=activeCat==="all"||p.cat===activeCat;
+    var okTerm=!term||(p.name+" "+p.cat+" "+(p.brand||"")).toLowerCase().indexOf(term.toLowerCase())>=0;
+    return okCat&&okTerm;
+  });
+  grid.innerHTML=list.map(card).join("");
+  nores.hidden=list.length>0;
+}
+
+search.addEventListener("input",function(e){term=e.target.value;render()});
+document.getElementById("searchBtn").addEventListener("click",function(){term=search.value;render()});
+
+buildFilters();
+render();
+
+var t=document.getElementById("theme");
+t.addEventListener("click",function(){
+  var d=document.documentElement.getAttribute("data-theme")==="dark";
+  document.documentElement.setAttribute("data-theme",d?"light":"dark");
+  t.textContent=d?"☾":"☀";
+});
+})();
+</script>
 </body>
 </html>
