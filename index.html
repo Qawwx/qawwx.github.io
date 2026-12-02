@@ -22,7 +22,7 @@ html[data-theme=dark]{--bg:#10162b;--surf:#171f3a;--surf2:#1d2747;--line:#2b3760
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:Inter,'Segoe UI',system-ui,sans-serif;line-height:1.65}
-h1,h2,h3,h4,.logo,th{font-family:'Space Grotesk','Segoe UI',sans-serif;letter-spacing:-.02em;line-height:1.2}
+h1,h2,h3,h4,.logo{font-family:'Space Grotesk','Segoe UI',sans-serif;letter-spacing:-.02em;line-height:1.2}
 a{color:var(--cyan);text-decoration:none}
 ::selection{background:var(--violet);color:#fff}
 *::-webkit-scrollbar{width:11px;height:11px}
@@ -43,23 +43,31 @@ header{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:
 .icobtn:hover{border-color:var(--cyan)}
 .burger{display:none}
 main{max-width:1220px;margin:0 auto;padding:0 18px}
-.hero{padding:44px 0 26px;position:relative}
-.hero:before{content:"";position:absolute;inset:-40px -60px auto auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--violet),transparent 68%);opacity:.13;filter:blur(60px);pointer-events:none}
+.hero{padding:40px 0 26px;display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start;position:relative}
+.hero:before{content:"";position:absolute;inset:-60px -80px auto auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--violet),transparent 68%);opacity:.12;filter:blur(60px);pointer-events:none}
 .kicker{display:inline-flex;gap:8px;align-items:center;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);background:var(--surf);padding:7px 14px;border-radius:100px}
 .kicker b{color:var(--lime)}
-.hero h1{font-size:clamp(2rem,4.6vw,3.4rem);margin:14px 0 10px;max-width:22ch}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3.1rem);margin:14px 0 10px;max-width:22ch}
 .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{color:var(--body);max-width:64ch;font-size:.98rem}
-.bigsearch{margin-top:20px;position:relative;max-width:640px}
-.bigsearch input{width:100%;padding:15px 52px 15px 46px;border-radius:16px;border:1px solid var(--line);background:var(--surf);color:var(--txt);font-family:inherit;font-size:1rem;box-shadow:0 10px 30px -18px var(--violet)}
+.lede{color:var(--body);max-width:56ch;font-size:.96rem}
+.bigsearch{margin-top:18px;position:relative}
+.bigsearch input{width:100%;padding:15px 108px 15px 46px;border-radius:16px;border:1px solid var(--line);background:var(--surf);color:var(--txt);font-family:inherit;font-size:1rem;box-shadow:0 10px 30px -18px var(--violet)}
 .bigsearch input:focus{outline:2px solid var(--cyan)}
 .bigsearch .mag{position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:.6}
-.bigsearch .go{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:var(--grad);color:#fff;border-radius:11px;padding:9px 14px;font-weight:700;cursor:pointer;font-family:inherit}
+.bigsearch .go{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:var(--grad);color:#fff;border-radius:11px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit}
 .quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .quick span{font-size:.76rem;color:var(--mut)}
 .qk{border:1px solid var(--line);background:var(--surf);color:var(--mut);border-radius:100px;padding:6px 12px;font-size:.78rem;cursor:pointer;font-family:inherit}
 .qk:hover{border-color:var(--violet);color:var(--txt)}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.dealbox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dmini{border:1px solid var(--line);background:var(--surf);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;transition:.2s;color:var(--txt)}
+.dmini:before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--hot)}
+.dmini:hover{transform:translateY(-3px);border-color:var(--amber)}
+.dmini .tagline{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);border:1px solid var(--amber);border-radius:100px;padding:2px 8px;align-self:flex-start}
+.dmini b{font-family:'Space Grotesk',sans-serif;font-size:.95rem}
+.dmini p{font-size:.76rem;color:var(--mut)}
+.dmini em{font-style:normal;font-size:.78rem;font-weight:700;color:var(--pink);margin-top:auto}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:.9rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:.2s;text-align:center}
 .btn.primary{background:var(--grad);color:#fff}
 .btn.primary:hover{transform:translateY(-2px)}
@@ -67,44 +75,37 @@ main{max-width:1220px;margin:0 auto;padding:0 18px}
 .btn.ghost:hover{border-color:var(--cyan)}
 .btn.buy{background:var(--hot);color:#fff}
 .btn.buy:hover{transform:translateY(-2px)}
-.btn.sm{padding:9px 14px;font-size:.84rem}
-.sec{padding:28px 0}
+.btn.sm{padding:9px 14px;font-size:.84rem;width:100%}
+.sec{padding:26px 0}
 .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .shead h2{font-size:clamp(1.4rem,3vw,2rem)}
 .shead p{color:var(--mut);font-size:.9rem;margin-top:5px;max-width:70ch}
-.rail{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px}
-.dcard{min-width:250px;border:1px solid var(--line);background:var(--surf);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
-.dcard:before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--hot)}
-.dcard h3{font-size:1rem}
-.dcard p{font-size:.83rem;color:var(--mut)}
-.tagline{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);border:1px solid var(--amber);border-radius:100px;padding:3px 8px;align-self:flex-start}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .chips{display:flex;gap:7px;flex-wrap:wrap}
 .fchip{padding:8px 13px;border-radius:100px;border:1px solid var(--line);background:var(--surf);color:var(--mut);font-size:.8rem;cursor:pointer;font-family:inherit}
 .fchip.on{background:var(--grad);color:#fff;font-weight:600;border-color:transparent}
 select.fchip{padding:8px 10px}
 .count{font-size:.8rem;color:var(--mut);margin-left:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:16px}
 .pcard{background:var(--surf);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.22s;cursor:pointer}
 .pcard:hover{transform:translateY(-4px);border-color:var(--violet);box-shadow:0 16px 34px -22px var(--violet)}
-.tile{height:150px;display:flex;align-items:center;justify-content:center;background:var(--plate);border-bottom:1px solid var(--line);position:relative;color:var(--violet)}
+.tile{height:140px;display:flex;align-items:center;justify-content:center;background:var(--plate);border-bottom:1px solid var(--line);position:relative;color:var(--violet)}
 .tile img{width:100%;height:100%;object-fit:contain;padding:12px}
-.tile svg{width:84px;height:84px}
-.tile b{position:absolute;bottom:8px;right:10px;font-size:.62rem;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;font-family:'Space Grotesk',sans-serif}
+.tile svg{width:80px;height:80px}
+.tile b{position:absolute;bottom:8px;right:10px;font-size:.6rem;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;font-family:'Space Grotesk',sans-serif}
 .pbody{padding:15px;display:flex;flex-direction:column;gap:9px;flex:1}
 .prow{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-size:.63rem;letter-spacing:.11em;text-transform:uppercase;padding:4px 9px;border-radius:100px;border:1px solid var(--line);color:var(--mut)}
+.chip{font-size:.62rem;letter-spacing:.11em;text-transform:uppercase;padding:4px 9px;border-radius:100px;border:1px solid var(--line);color:var(--mut)}
 .chip.cat{color:var(--cyan);border-color:var(--cyan)}
 .chip.t1{color:var(--lime);border-color:var(--lime)}
 .chip.t2{color:var(--amber);border-color:var(--amber)}
 .chip.t3{color:var(--pink);border-color:var(--pink)}
-.pcard h3{font-size:1.02rem}
-.pdesc{font-size:.84rem;color:var(--body)}
-.specs{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:.8rem;color:var(--body)}
+.pcard h3{font-size:1rem}
+.pdesc{font-size:.83rem;color:var(--body)}
+.specs{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:.79rem;color:var(--body)}
 .specs li{padding-left:16px;position:relative}
 .specs li:before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--grad)}
 .pactions{margin-top:auto;display:flex;flex-direction:column;gap:8px}
-.pactions .btn{width:100%}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
 .gcard{border:1px solid var(--line);background:var(--surf);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .gcard h3{font-size:.95rem}
@@ -127,7 +128,9 @@ footer{border-top:1px solid var(--line);background:var(--surf);margin-top:34px;p
 .fab.show{opacity:1;pointer-events:auto}
 .empty{display:none;text-align:center;padding:30px;border:1px dashed var(--line);border-radius:16px;color:var(--mut)}
 .empty.show{display:block}
-@media(max-width:760px){.nl{position:fixed;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--surf);border-bottom:1px solid var(--line);padding:9px;display:none}.nl.open{display:flex}.burger{display:flex}.about{grid-template-columns:1fr}.hero{padding-top:30px}}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.dealbox{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.nl{position:fixed;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--surf);border-bottom:1px solid var(--line);padding:9px;display:none}.nl.open{display:flex}.burger{display:flex}.about{grid-template-columns:1fr}.hero{padding-top:28px}.dealbox{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.dealbox{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -160,36 +163,34 @@ footer{border-top:1px solid var(--line);background:var(--surf);margin-top:34px;p
 
 <main id="top">
 <section class="hero">
+<div>
 <span class="kicker"><b>●</b> Dubai, United Arab Emirates</span>
 <h1>Search it. Compare it. <em>Buy it on Amazon.</em></h1>
-<p class="lede">Type what you need below — every product opens with its full specification sheet, honest pros and cons, and a direct buy link to the live Amazon.ae listing.</p>
+<p class="lede">Type what you need — every product opens with pictures, full specifications, honest pros and cons, and a direct buy link to the live Amazon.ae listing.</p>
 <div class="bigsearch">
 <svg class="mag" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-<input id="q" type="search" placeholder="Search products: mouse, ssd, 4k monitor, gan charger…" aria-label="Search products">
+<input id="q" type="search" placeholder="Search: mouse, ssd, 4k monitor, gan charger…" aria-label="Search products">
 <button class="go" id="qgo" type="button">Search</button>
 </div>
 <div class="quick"><span>Popular:</span>
 <button class="qk" data-q="mx master" type="button">MX Master</button>
 <button class="qk" data-q="ssd" type="button">SSD</button>
 <button class="qk" data-q="4k monitor" type="button">4K monitor</button>
-<button class="qk" data-q="mechanical keyboard" type="button">Mechanical keyboard</button>
+<button class="qk" data-q="mechanical keyboard" type="button">Keyboard</button>
 <button class="qk" data-q="power bank" type="button">Power bank</button>
 <button class="qk" data-q="mesh" type="button">Wi-Fi mesh</button>
 </div>
 <div class="cta">
 <a class="btn primary" href="#store">Browse all products →</a>
-<a class="btn ghost" href="#deals">Today's deals</a>
+<a class="btn ghost" href="#guides">Buying guides</a>
 </div>
-</section>
-
-<section class="sec" id="deals">
-<div class="shead"><h2>Deals &amp; offers</h2><p>Live Amazon.ae deal hubs. Discounts change hourly, so we link to the pages instead of quoting numbers that expire.</p></div>
-<div class="rail">
-<div class="dcard"><span class="tagline">Live now</span><h3>Today's deals</h3><p>Lightning deals and limited-time offers across every category.</p><a class="btn buy sm" href="https://www.amazon.ae/deals?tag=qawwx-21" rel="nofollow sponsored noopener" target="_blank">Open deals ↗</a></div>
-<div class="dcard"><span class="tagline">Under 100 AED</span><h3>Desk upgrade kit</h3><p>Mice, cables, hubs and mats filtered to a hundred-dirham ceiling.</p><a class="btn buy sm" href="https://www.amazon.ae/s?k=computer+accessories&high-price=100&s=price-asc-rank&tag=qawwx-21" rel="nofollow sponsored noopener" target="_blank">Browse ↗</a></div>
-<div class="dcard"><span class="tagline">Storage</span><h3>SSD deals</h3><p>Portable and internal drives inside a realistic budget.</p><a class="btn buy sm" href="https://www.amazon.ae/s?k=portable+ssd&high-price=400&s=review-rank&tag=qawwx-21" rel="nofollow sponsored noopener" target="_blank">Browse ↗</a></div>
-<div class="dcard"><span class="tagline">Free trial</span><h3>Amazon Prime</h3><p>New to Prime? Try free delivery on eligible orders. We earn a small fixed fee — you pay nothing extra.</p><a class="btn buy sm" href="https://www.amazon.ae/tryprimefree?tag=qawwx-21" rel="nofollow sponsored noopener" target="_blank">Try free ↗</a></div>
 </div>
+<aside class="dealbox" id="deals">
+<a class="dmini" href="https://www.amazon.ae/deals?tag=qawwx-21" rel="nofollow sponsored noopener" target="_blank"><span class="tagline">Live now</span><b>Today's deals</b><p>Lightning deals and limited-time offers across every category.</p><em>Open deals ↗</em></a>
+<a class="dmini" href="https://www.amazon.ae/s?k=computer+accessories&high-price=100&s=price-asc-rank&tag=qawwx-21" rel="nofollow sponsored noopener" target="_blank"><span class="tagline">Under 100 AED</span><b>Desk upgrade kit</b><p>Mice, cables, hubs and mats under a hundred dirhams.</p><em>Browse ↗</em></a>
+<a class="dmini" href="https://www.amazon.ae/s?k=portable+ssd&high-price=400&s=review-rank&tag=qawwx-21" rel="nofollow sponsored noopener" target="_blank"><span class="tagline">Storage</span><b>SSD deals</b><p>Portable and internal drives inside a realistic budget.</p><em>Browse ↗</em></a>
+<a class="dmini" href="https://www.amazon.ae/tryprimefree?tag=qawwx-21" rel="nofollow sponsored noopener" target="_blank"><span class="tagline">Free trial</span><b>Amazon Prime</b><p>Free delivery on eligible orders. We earn a small fee — you pay nothing extra.</p><em>Try free ↗</em></a>
+</aside>
 </section>
 
 <section class="sec" id="store">
@@ -197,14 +198,13 @@ footer{border-top:1px solid var(--line);background:var(--surf);margin-top:34px;p
 <div class="toolbar">
 <div class="chips" id="cats"><button class="fchip on" data-cat="All" type="button">All</button><button class="fchip" data-cat="Mouse" type="button">Mouse</button><button class="fchip" data-cat="Keyboard" type="button">Keyboard</button><button class="fchip" data-cat="Storage" type="button">Storage</button><button class="fchip" data-cat="Display" type="button">Display</button><button class="fchip" data-cat="Power" type="button">Power</button><button class="fchip" data-cat="Networking" type="button">Networking</button></div>
 <select id="sort" class="fchip" aria-label="Sort products"><option value="def">Featured</option><option value="az">Name A–Z</option><option value="t1">Budget first</option><option value="t3">Premium first</option></select>
-<span class="count" id="count"></span>
+<span class="count" id="count">12 products</span>
 </div>
-<div class="grid" id="grid"></div>
-<div class="empty" id="empty"><p>No product matches that search.</p><p style="margin-top:8px"><button class="btn ghost sm" id="reset" type="button">Clear search &amp; filters</button></p></div>
-<div class="disc"><strong>Affiliate disclosure:</strong> As an Amazon Associate, QAWWX earns from qualifying purchases when you buy through our links. You pay exactly the same price — Amazon pays us, not you. We never print prices; the live Amazon.ae listing always shows the current price and availability. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div>
-</section>
+<div class="grid" id="grid">
 
-<section class="sec" id="guides">
-<div class="shead"><h2>Buying guides</h2><p>The long-form comparisons behind every pick in the store.</p></div>
-<div class="ggrid">
-<div class="gcard"><h3>Phones &amp; TVs</h3><p>iPhone vs Samsung, budget phones, OLED vs QLED, MacBook vs Windows.</p><a href="g1.html">Open →</a></di
+<article class="pcard" data-id="logitech-mx-master-3s" data-cat="Mouse" data-tier="3" data-k="logitech mx master 3s mouse silent magspeed 8000 dpi ergonomic productivity">
+<div class="tile"><svg aria-hidden="true"><use href="#i-mouse"/></svg><b>Mouse</b></div>
+<div class="pbody"><div class="prow"><span class="chip cat">Mouse</span><span class="chip t3">Premium</span></div>
+<h3>Logitech MX Master 3S</h3><p class="pdesc">Silent clicks, MagSpeed scroll, 3-device switching.</p>
+<ul class="specs"><li>8,000 DPI, tracks on glass</li><li>~90% quieter clicks</li><li>70-day battery, USB-C</li></ul>
+<div class="pactions"><a class="btn ghost sm" href="product.html?p=logitech-mx-master-3s">Details &amp; pictures</a><a class="btn buy sm" href="https://www.amazon.ae/s?k=logitech+mx+master+3s&tag=
