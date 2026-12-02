@@ -67,6 +67,7 @@ a {
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
+  border-radius: 8px;
 }
 
 /* Navigation Menu */
@@ -299,24 +300,89 @@ a {
   font-size: 1.1rem;
 }
 
-/* 7. FOOTER */
+/* 7. UPDATED FOOTER */
 .site-footer {
   background: #111;
   color: #9ca3af;
-  padding: 40px 0;
-  text-align: center;
-  font-size: 0.9rem;
+  padding: 50px 0 20px 0;
   border-top: 1px solid #222;
 }
 
-.site-footer a {
-  color: #a78bfa;
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-col h4 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
   font-weight: 600;
+}
+
+.footer-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-top: 10px;
+  max-width: 300px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #9ca3af;
+  font-size: 0.95rem;
   transition: color 0.2s;
 }
 
-.site-footer a:hover {
-  color: #fff;
+.footer-col ul li a:hover {
+  color: #e11d48;
+}
+
+.footer-logo {
+  color: #fff !important;
+  font-size: 1.4rem;
+}
+
+.footer-logo::before {
+  border: 1px solid #333;
+}
+
+/* Instagram Icon Design */
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: #1e1b4b; /* Logo ka dark blue */
+  color: #fff !important;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-icon:hover {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); /* Instagram Gradient */
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(220, 39, 67, 0.4);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #222;
+  font-size: 0.85rem;
 }
 
 /* 8. RESPONSIVE DESIGN (MOBILE) */
@@ -376,5 +442,9 @@ a {
   .buy-btn {
     padding: 8px;
     font-size: 0.85rem;
+  }
+  
+  .footer-grid {
+    gap: 30px;
   }
 }
