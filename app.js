@@ -1,6 +1,4 @@
 const AFFILIATE_TAG = "qawwx-21";
-
-// DOM Elements
 const grid = document.getElementById("productGrid");
 const dealsGrid = document.getElementById("dealsGrid");
 const dealsSection = document.getElementById("deals");
@@ -10,11 +8,6 @@ const filterBtns = document.querySelectorAll(".filter-btn");
 
 let activeCat = "all";
 let searchTerm = "";
-
-// Check karein ki PRODUCTS load hua ya nahi
-if (typeof PRODUCTS === 'undefined') {
-  console.error("products.js load nahi hui hai! Check karein.");
-}
 
 function amazonLink(asin) {
   return `https://www.amazon.ae/dp/${asin}?tag=${AFFILIATE_TAG}`;
@@ -49,7 +42,6 @@ function cardHTML(p) {
 }
 
 function render() {
-  // Agar PRODUCTS undefined hai toh yahin ruk jao
   if (typeof PRODUCTS === 'undefined') return;
 
   const filtered = PRODUCTS.filter(p => {
@@ -63,13 +55,8 @@ function render() {
     return matchCat && matchSearch;
   });
 
-  if (grid) {
-    grid.innerHTML = filtered.map(cardHTML).join("");
-  }
-  
-  if (noResults) {
-    noResults.style.display = filtered.length ? "none" : "block";
-  }
+  if (grid) grid.innerHTML = filtered.map(cardHTML).join("");
+  if (noResults) noResults.style.display = filtered.length ? "none" : "block";
 
   if (dealsSection) {
     if (activeCat !== "all" || searchTerm !== "") {
