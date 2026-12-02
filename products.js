@@ -188,108 +188,107 @@ const PRODUCTS = [
     features: ["200MB/s read", "UHS-I V30", "4K/8K ready"],
     pros: ["Very reliable", "Perfect for 4K"], cons: ["Needs good reader"]
   },
-  
-  // --- SANDSIK LINEUP (31-45) ---
   {
-    id: 31, name: "SanDisk Portable SSD 1TB (V3)", category: "ssd", price: "AED 588", oldPrice: "AED 650", rating: 4.5, badge: "Everyday", deal: true, asin: "B0C59G4TLQ",
+    id: 27, name: "SanDisk Portable SSD 1TB (V3)", category: "ssd", price: "AED 588", oldPrice: "AED 650", rating: 4.5, badge: "Everyday", deal: true, asin: "B0C59G4TLQ",
     image: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=600&q=80",
     description: "Simple, fast, and portable for everyday transfers.",
     features: ["1TB Capacity", "800MB/s Read", "USB-C"],
     pros: ["Great entry price", "Compact"], cons: ["Not as fast as Extreme"]
   },
   {
-    id: 32, name: "SanDisk Portable SSD 2TB (V3)", category: "ssd", price: "AED 731", oldPrice: "AED 850", rating: 4.5, badge: "Value", deal: true, asin: "B0C5SC2V95",
+    id: 28, name: "SanDisk Portable SSD 2TB (V3)", category: "ssd", price: "AED 731", oldPrice: "AED 850", rating: 4.5, badge: "Value", deal: true, asin: "B0C5SC2V95",
     image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80",
     description: "2TB of portable storage at a great price.",
     features: ["2TB Capacity", "800MB/s Read", "USB-C"],
     pros: ["Affordable 2TB", "Slim design"], cons: ["Average speed"]
   },
   {
-    id: 33, name: "SanDisk Extreme Portable 1TB", category: "ssd", price: "AED 692", oldPrice: "AED 799", rating: 4.7, badge: "Best Seller", deal: true, asin: "B08GTYFC37",
+    id: 29, name: "SanDisk Extreme Portable 1TB", category: "ssd", price: "AED 692", oldPrice: "AED 799", rating: 4.7, badge: "Best Seller", deal: true, asin: "B08GTYFC37",
     image: "https://images.unsplash.com/photo-1563770660941-10a63607753a?auto=format&fit=crop&w=600&q=80",
     description: "NVMe performance with 1050MB/s read speeds.",
     features: ["1TB Capacity", "1050MB/s Read", "IP65 Rated"],
     pros: ["Fast and portable", "Rugged"], cons: ["Gets warm"]
   },
   {
-    id: 34, name: "SanDisk Extreme Portable 2TB", category: "ssd", price: "AED 1,200", oldPrice: "AED 1,450", rating: 4.7, badge: "High Capacity", deal: true, asin: "B08GX3S4T7",
+    id: 30, name: "SanDisk Extreme Portable 2TB", category: "ssd", price: "AED 1,200", oldPrice: "AED 1,450", rating: 4.7, badge: "High Capacity", deal: true, asin: "B08GX3S4T7",
     image: "https://images.unsplash.com/photo-1601737487795-dab272f52420?auto=format&fit=crop&w=600&q=80",
     description: "Massive 2TB capacity with 1050MB/s speeds.",
     features: ["2TB Capacity", "1050MB/s Read", "IP65 Rated"],
     pros: ["Huge storage", "Fast"], cons: ["Can get warm"]
   },
   {
-    id: 35, name: "SanDisk Extreme Portable 4TB", category: "ssd", price: "AED 1,500", oldPrice: "AED 1,799", rating: 4.6, badge: "Massive", deal: true, asin: "B09VPHVT2Z",
+    id: 31, name: "SanDisk Extreme Portable 4TB", category: "ssd", price: "AED 1,500", oldPrice: "AED 1,799", rating: 4.6, badge: "Massive", deal: true, asin: "B09VPHVT2Z",
     image: "https://images.unsplash.com/photo-1574060701523-4932411f90f8?auto=format&fit=crop&w=600&q=80",
     description: "Carry your entire library anywhere.",
     features: ["4TB Capacity", "1050MB/s Read", "IP65 Rated"],
     pros: ["Huge capacity", "Rugged"], cons: ["Expensive"]
   },
   {
-    id: 36, name: "SanDisk Extreme PRO 1TB", category: "ssd", price: "AED 700", oldPrice: "AED 850", rating: 4.6, badge: "Pro Speed", deal: true, asin: "B08GV4YYV7",
+    id: 32, name: "SanDisk Extreme PRO 1TB", category: "ssd", price: "AED 700", oldPrice: "AED 850", rating: 4.6, badge: "Pro Speed", deal: true, asin: "B08GV4YYV7",
     image: "https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=600&q=80",
     description: "Professional-grade storage with 2000MB/s speeds.",
     features: ["1TB Capacity", "2000MB/s R/W", "USB 3.2 Gen 2x2"],
     pros: ["Blazing fast", "Premium build"], cons: ["Requires USB 3.2 port"]
   },
   {
-    id: 37, name: "SanDisk Extreme PRO 2TB", category: "ssd", price: "AED 1,547", oldPrice: "AED 1,800", rating: 4.5, badge: "Creator Pick", deal: true, asin: "B08GV4YYV7",
+    id: 33, name: "SanDisk Extreme PRO 2TB", category: "ssd", price: "AED 1,547", oldPrice: "AED 1,800", rating: 4.5, badge: "Creator Pick", deal: true, asin: "B08GV4YYV7",
     image: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=600&q=80",
     description: "2TB of professional-grade speed.",
     features: ["2TB Capacity", "2000MB/s R/W", "IP55 Rated"],
     pros: ["Incredible speed", "Compact"], cons: ["Very expensive"]
   },
   {
-    id: 38, name: "SanDisk Extreme PRO 4TB", category: "ssd", price: "AED 2,599", oldPrice: "AED 2,999", rating: 4.4, badge: "Workstation", deal: true, asin: "B08RX3343D",
+    id: 34, name: "SanDisk Extreme PRO 4TB", category: "ssd", price: "AED 2,599", oldPrice: "AED 2,999", rating: 4.4, badge: "Workstation", deal: true, asin: "B08RX3343D",
     image: "https://images.unsplash.com/photo-1563770660941-10a63607753a?auto=format&fit=crop&w=600&q=80",
     description: "Massive 4TB capacity for heavy video files.",
     features: ["4TB Capacity", "2000MB/s R/W", "IP55 Rated"],
     pros: ["Massive space", "Reliable"], cons: ["Overkill for casuals"]
   },
   {
-    id: 39, name: "SanDisk Extreme PRO 8TB", category: "ssd", price: "AED 4,999", oldPrice: "AED 5,500", rating: 4.9, badge: "Ultimate", deal: false, asin: "B0D5LQ1Z8X",
+    id: 35, name: "SanDisk Extreme PRO 8TB", category: "ssd", price: "AED 4,999", oldPrice: "AED 5,500", rating: 4.9, badge: "Ultimate", deal: false, asin: "B0D5LQ1Z8X",
     image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80",
     description: "The ultimate workstation drive for 8K RAW.",
     features: ["8TB Capacity", "2000MB/s", "RAID Ready"],
     pros: ["Massive capacity", "Top speed"], cons: ["Extremely expensive"]
   },
   {
-    id: 40, name: "SanDisk SSD PLUS 2TB (Internal)", category: "ssd", price: "AED 535", oldPrice: "AED 650", rating: 4.6, badge: "PC Upgrade", deal: true, asin: "B0B25LQQPC",
+    id: 36, name: "SanDisk SSD PLUS 2TB (Internal)", category: "ssd", price: "AED 535", oldPrice: "AED 650", rating: 4.6, badge: "PC Upgrade", deal: true, asin: "B0B25LQQPC",
     image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=600&q=80",
     description: "Upgrade your old laptop with this 2TB SATA SSD.",
     features: ["2TB Capacity", "SATA III", "535 MB/s Read"],
     pros: ["Great for old PCs", "Affordable 2TB"], cons: ["SATA is slower"]
   },
   {
-    id: 41, name: "SanDisk Optimus GX PRO (SN8100)", category: "ssd", price: "AED 1,099", oldPrice: "AED 1,299", rating: 4.9, badge: "Flagship", deal: false, asin: "B0D5LQ1Z8X",
+    id: 37, name: "SanDisk Optimus GX PRO (SN8100)", category: "ssd", price: "AED 1,099", oldPrice: "AED 1,299", rating: 4.9, badge: "Flagship", deal: false, asin: "B0D5LQ1Z8X",
     image: "https://images.unsplash.com/photo-1601737487795-dab272f52420?auto=format&fit=crop&w=600&q=80",
     description: "PCIe 5.0 performance for AI PCs and gaming.",
     features: ["PCIe 5.0", "14,900 MB/s", "Energy Efficient"],
     pros: ["Top-tier speed", "Future-proof"], cons: ["Requires PCIe 5.0"]
   },
   {
-    id: 42, name: "SanDisk Optimus GX (SN7100) 1TB", category: "ssd", price: "AED 339", oldPrice: "AED 450", rating: 4.8, badge: "Gaming", deal: true, asin: "B0B7CKVCCV",
+    id: 38, name: "SanDisk Optimus GX (SN7100) 1TB", category: "ssd", price: "AED 339", oldPrice: "AED 450", rating: 4.8, badge: "Gaming", deal: true, asin: "B0B7CKVCCV",
     image: "https://images.unsplash.com/photo-1574060701523-4932411f90f8?auto=format&fit=crop&w=600&q=80",
     description: "Built for gamers who want fast load times.",
     features: ["PCIe 4.0", "7,250 MB/s", "PS5 Compatible"],
     pros: ["Great gaming", "Good value"], cons: ["Needs heatsink"]
   },
   {
-    id: 43, name: "SanDisk Optimus GX (SN7100) 4TB", category: "ssd", price: "AED 2,598", oldPrice: "AED 2,949", rating: 4.8, badge: "Massive", deal: false, asin: "B0D2G5H8J1",
+    id: 39, name: "SanDisk Optimus GX (SN7100) 4TB", category: "ssd", price: "AED 2,598", oldPrice: "AED 2,949", rating: 4.8, badge: "Massive", deal: false, asin: "B0D2G5H8J1",
     image: "https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=600&q=80",
     description: "4TB of gaming-grade storage for your PC.",
     features: ["4TB Capacity", "PCIe 4.0", "7,000 MB/s"],
     pros: ["Huge capacity", "Fast load times"], cons: ["Expensive"]
   },
   {
-    id: 44, name: "SanDisk Optimus (SN5100) 1TB", category: "ssd", price: "AED 289", oldPrice: "AED 379", rating: 4.7, badge: "Value", deal: true, asin: "B0B25LQQPC",
+    id: 40, name: "SanDisk Optimus (SN5100) 1TB", category: "ssd", price: "AED 289", oldPrice: "AED 379", rating: 4.7, badge: "Value", deal: true, asin: "B0B25LQQPC",
     image: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=600&q=80",
     description: "The perfect balance of speed and affordability.",
     features: ["PCIe 4.0", "5,000 MB/s", "Reliable 3D NAND"],
     pros: ["Excellent value", "Reliable"], cons: ["No DRAM cache"]
   },
   {
-    id: 45, name: "SanDisk Fortnite Edition 1TB", category: "ssd", price: "AED 650", oldPrice: "AED 750", rating: 4.7, badge: "Gamer", deal: false, asin: "B09HM94VDS",
+    id: 41, name: "SanDisk Fortnite Edition 1TB", category: "ssd", price: "AED 650", oldPrice: "AED 750", rating: 4.7, badge: "Gamer", deal: false, asin: "B09HM94VDS",
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
     description: "Official Fortnite-themed portable SSD.",
-    features: ["1TB Capacity", "800MB/s Read", "Fortni
+    features: ["1TB Capacity", "800MB/s Read", "Fortnite Design"],
+    pros: ["Collectible de
