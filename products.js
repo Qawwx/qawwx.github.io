@@ -1,19 +1,19 @@
 const PRODUCTS = [
   {
     id: 1,
-    name: "Samsung 980 Pro 1TB NVMe SSD",
+    name: "Samsung 990 Pro 1TB NVMe SSD",
     category: "ssd",
-    price: "AED 349",
-    oldPrice: "AED 429",
+    price: "AED 890",
+    oldPrice: "AED 997",
     rating: 4.8,
     image: "https://m.media-amazon.com/images/I/71p5J8nVwOL._AC_SL1500_.jpg",
-    asin: "B08GL575DB",
+    asin: "B0BHJF2VRN",
     badge: "Best Seller",
     deal: true,
     features: [
-      "PCIe 4.0 NVMe technology for blazing fast speeds",
-      "Read speeds up to 7,000 MB/s",
-      "Samsung's own Elpis controller",
+      "PCIe 4.0 NVMe technology",
+      "Read speeds up to 7,450 MB/s",
+      "Samsung's own controller",
       "Reliable thermal control",
       "5-year limited warranty"
     ],
@@ -24,334 +24,152 @@ const PRODUCTS = [
       "Excellent reliability"
     ],
     cons: [
-      "Premium price compared to Gen 3 SSDs",
-      "Runs a bit hot under heavy load (heatsink recommended)"
+      "Premium price",
+      "Runs a bit hot under heavy load"
     ]
   },
   {
     id: 2,
-    name: "SanDisk Extreme Portable SSD 1TB",
+    name: "WD Black SN8100 1TB PCIe 5.0 SSD",
     category: "ssd",
-    price: "AED 299",
-    oldPrice: "AED 379",
-    rating: 4.7,
-    image: "https://m.media-amazon.com/images/I/61jX5B1KqRL._AC_SL1500_.jpg",
-    asin: "B08GY9NYRM",
-    badge: "Top Rated",
-    deal: true,
+    price: "AED 1,250",
+    oldPrice: "AED 1,400",
+    rating: 4.9,
+    image: "https://m.media-amazon.com/images/I/71g3jSfV9iL._AC_SL1500_.jpg",
+    asin: "B0D5LQ1Z8X",
+    badge: "New",
+    deal: false,
     features: [
-      "Up to 1050MB/s read and 1000MB/s write speeds",
-      "IP65 rated for water and dust resistance",
-      "Up to 2-meter drop protection",
-      "Compact and portable design",
-      "Includes USB Type-C to Type-A cable"
+      "PCIe 5.0 NVMe interface",
+      "Read speeds up to 14,900 MB/s",
+      "Energy efficient design",
+      "5-year limited warranty",
+      "Best overall PCIe 5.0 SSD for 2026"
     ],
     pros: [
-      "Very durable and rugged build",
-      "Fast transfer speeds",
-      "Slim and easily pocketable",
-      "Great for travel and outdoor use"
+      "Fastest consumer SSD available",
+      "Surprisingly low heat generation",
+      "Elite performance"
     ],
     cons: [
-      "Can get warm during long transfers",
-      "Price fluctuates often"
+      "Requires PCIe 5.0 compatible motherboard",
+      "Very expensive"
     ]
   },
   {
     id: 3,
-    name: "Crucial P3 Plus 2TB NVMe SSD",
-    category: "ssd",
-    price: "AED 419",
-    oldPrice: "AED 499",
-    rating: 4.6,
-    image: "https://m.media-amazon.com/images/I/61a5rO4NfXL._AC_SL1500_.jpg",
-    asin: "B0B25LQQPC",
-    badge: "",
-    deal: false,
+    name: "Sony WH-1000XM6 Wireless Headphones",
+    category: "audio",
+    price: "AED 1,139",
+    oldPrice: "AED 1,699",
+    rating: 4.7,
+    image: "https://m.media-amazon.com/images/I/51aXUq2xJCL._AC_SL1500_.jpg",
+    asin: "B0F3QJLD3B",
+    badge: "Best ANC",
+    deal: true,
     features: [
-      "PCIe Gen4 NVMe interface",
-      "Sequential reads up to 5000MB/s",
-      "Up to 2TB capacity",
-      "Backed by Micron 3D NAND",
-      "5-year limited warranty"
+      "Industry-leading noise cancellation with QN3 processor",
+      "12 microphones for clear calls",
+      "Up to 30-hour battery life",
+      "Foldable design with compact case",
+      "Studio quality sound"
     ],
     pros: [
-      "Great value for money",
-      "High capacity at low price",
-      "Reliable Micron technology",
-      "Easy to install"
+      "Best-in-class noise cancellation",
+      "Excellent sound quality",
+      "Comfortable for long use",
+      "Foldable design returns"
     ],
     cons: [
-      "Slower than high-end Gen 4 drives (like 980 Pro)",
-      "No DRAM cache"
+      "Expensive",
+      "Battery life is average"
     ]
   },
   {
     id: 4,
-    name: "iPhone 15 Pro 256GB",
+    name: "Apple iPhone 17 Pro Max 256GB",
     category: "phone",
-    price: "AED 4,299",
-    oldPrice: "AED 4,599",
+    price: "AED 4,126",
+    oldPrice: "AED 5,099",
     rating: 4.9,
     image: "https://m.media-amazon.com/images/I/81d4Z8r5v-L._AC_SL1500_.jpg",
-    asin: "B0CHX1W1XY",
+    asin: "B0FQFHZF6L",
     badge: "Hot",
     deal: true,
     features: [
-      "Aerospace-grade titanium design",
-      "A17 Pro chip with 6-core GPU",
-      "48MP Main camera with 2x Telephoto",
-      "Action button for quick shortcuts",
-      "USB-C with USB 3 support"
+      "6.9-inch ProMotion display",
+      "A19 Pro chip",
+      "Best battery life in any iPhone",
+      "Pro Fusion Camera System",
+      "Center Stage front camera"
     ],
     pros: [
-      "Excellent build quality and lightweight",
+      "Excellent build quality",
       "Top-tier performance",
-      "Great camera system",
-      "Long software support"
+      "Best iPhone battery ever",
+      "Great camera system"
     ],
     cons: [
-      "Expensive",
-      "Battery life could be better",
-      "Some heating issues reported initially"
+      "Very expensive",
+      "Heavy"
     ]
   },
   {
     id: 5,
-    name: "Samsung Galaxy S24 Ultra",
+    name: "Samsung Galaxy S26 Ultra",
     category: "phone",
-    price: "AED 4,599",
-    oldPrice: "AED 4,999",
+    price: "AED 4,999",
+    oldPrice: "AED 5,499",
     rating: 4.8,
     image: "https://m.media-amazon.com/images/I/71R2jY0cXDL._AC_SL1500_.jpg",
     asin: "B0CMD7V3B5",
     badge: "",
     deal: false,
     features: [
-      "Titanium frame with Gorilla Armor glass",
-      "Snapdragon 8 Gen 3 for Galaxy",
+      "6.9-inch AMOLED display with Privacy Display",
+      "Snapdragon 8 Gen 4 for Galaxy",
       "200MP main camera with 5x optical zoom",
       "Built-in S Pen",
       "Galaxy AI features"
     ],
     pros: [
+      "Best screen on a phone",
       "Incredible zoom camera",
-      "Beautiful bright display",
       "S Pen is very useful",
       "Great battery life"
     ],
     cons: [
       "Very expensive",
-      "Heavy and bulky",
-      "S Pen features are niche"
+      "Heavy"
     ]
   },
   {
     id: 6,
-    name: "MacBook Air M3 13\" 256GB",
+    name: "Dell XPS 14 (2026)",
     category: "laptop",
-    price: "AED 4,499",
-    oldPrice: "AED 4,899",
-    rating: 4.9,
-    image: "https://m.media-amazon.com/images/I/71p5J8nVwOL._AC_SL1500_.jpg",
-    asin: "B0CX23V2ZK",
+    price: "AED 5,899",
+    oldPrice: "AED 6,499",
+    rating: 4.7,
+    image: "https://m.media-amazon.com/images/I/71qKkZ8nZEL._AC_SL1500_.jpg",
+    asin: "B0D5LQ1Z8X",
     badge: "Editor's Choice",
     deal: false,
     features: [
-      "Apple M3 chip with 8-core CPU",
-      "13.6-inch Liquid Retina display",
-      "Up to 18 hours battery life",
-      "Fanless design for silent operation",
-      "MagSafe charging"
+      "Intel Core Ultra X7 processor",
+      "14-inch OLED display (1800p)",
+      "Up to 21 hours battery life",
+      "Premium aluminum build",
+      "Improved keyboard and touchpad"
     ],
     pros: [
-      "Outstanding battery life",
-      "Incredibly thin and light",
-      "Silent operation",
-      "Fast M3 chip"
+      "Premium build quality",
+      "Excellent battery life",
+      "Beautiful OLED screen",
+      "Fast performance"
     ],
     cons: [
-      "Base model has limited 8GB RAM",
-      "Only supports one external display",
-      "Expensive upgrades"
-    ]
-  },
-  {
-    id: 7,
-    name: "Dell XPS 13 Plus",
-    category: "laptop",
-    price: "AED 5,299",
-    oldPrice: "AED 5,799",
-    rating: 4.5,
-    image: "https://m.media-amazon.com/images/I/71qKkZ8nZEL._AC_SL1500_.jpg",
-    asin: "B0BKK4PCC3",
-    badge: "",
-    deal: true,
-    features: [
-      "13th Gen Intel Core i7 processor",
-      "Edge-to-edge keyboard",
-      "Capacitive touch function row",
-      "InfinityEdge OLED display",
-      "Premium CNC aluminum build"
-    ],
-    pros: [
-      "Gorgeous futuristic design",
-      "Excellent display",
-      "Fast performance",
-      "Good portability"
-    ],
-    cons: [
-      "Invisible touchpad takes time to get used to",
-      "Runs hot under load",
-      "Expensive"
-    ]
-  },
-  {
-    id: 8,
-    name: "Sony WH-1000XM5 Headphones",
-    category: "audio",
-    price: "AED 1,299",
-    oldPrice: "AED 1,599",
-    rating: 4.8,
-    image: "https://m.media-amazon.com/images/I/51aXUq2xJCL._AC_SL1500_.jpg",
-    asin: "B09Y2MYL5C",
-    badge: "Best ANC",
-    deal: true,
-    features: [
-      "Industry-leading noise cancellation",
-      "Auto NC Optimizer",
-      "Up to 30-hour battery life",
-      "Crystal clear hands-free calling",
-      "Multipoint connection"
-    ],
-    pros: [
-      "Best-in-class noise cancellation",
-      "Very comfortable to wear all day",
-      "Excellent sound quality",
-      "Great app support"
-    ],
-    cons: [
-      "Cannot fold up like previous models",
       "Expensive",
-      "Touch controls can be sensitive"
-    ]
-  },
-  {
-    id: 9,
-    name: "AirPods Pro (2nd Gen)",
-    category: "audio",
-    price: "AED 949",
-    oldPrice: "AED 1,099",
-    rating: 4.7,
-    image: "https://m.media-amazon.com/images/I/61f1nW5o8CL._AC_SL1500_.jpg",
-    asin: "B0BDHWDR12",
-    badge: "",
-    deal: false,
-    features: [
-      "H2 chip for better ANC",
-      "Adaptive Transparency mode",
-      "Personalized Spatial Audio",
-      "Up to 6 hours listening time",
-      "MagSafe charging case"
-    ],
-    pros: [
-      "Excellent integration with Apple devices",
-      "Much better ANC than Gen 1",
-      "Very comfortable",
-      "Great call quality"
-    ],
-    cons: [
-      "Limited features on Android",
-      "Battery life is average",
-      "Case scratches easily"
-    ]
-  },
-  {
-    id: 10,
-    name: "Anker 737 Power Bank 24000mAh",
-    category: "audio",
-    price: "AED 349",
-    oldPrice: "AED 449",
-    rating: 4.6,
-    image: "https://m.media-amazon.com/images/I/71B8f1fK2eL._AC_SL1500_.jpg",
-    asin: "B09VPHVT2Z",
-    badge: "",
-    deal: true,
-    features: [
-      "140W max charging speed",
-      "24,000mAh capacity",
-      "Smart digital display",
-      "Three ports (2 USB-C, 1 USB-A)",
-      "ActiveShield 2.0 safety system"
-    ],
-    pros: [
-      "Can charge laptops easily",
-      "Very fast charging",
-      "Clear smart display",
-      "Sturdy build"
-    ],
-    cons: [
-      "Heavy and bulky",
-      "Takes long to recharge fully"
-    ]
-  },
-  {
-    id: 11,
-    name: "WD Black SN850X 2TB SSD",
-    category: "ssd",
-    price: "AED 549",
-    oldPrice: "AED 649",
-    rating: 4.8,
-    image: "https://m.media-amazon.com/images/I/71g3jSfV9iL._AC_SL1500_.jpg",
-    asin: "B0B7CMZ3QH",
-    badge: "Gaming",
-    deal: false,
-    features: [
-      "PCIe Gen4 NVMe interface",
-      "Read speeds up to 7,300 MB/s",
-      "Optimized for gaming",
-      "Game Mode 2.0",
-      "Optional heatsink version"
-    ],
-    pros: [
-      "Incredible speed for gaming",
-      "Great for PS5",
-      "Reliable performance",
-      "Good software support"
-    ],
-    cons: [
-      "Requires a heatsink for best performance",
-      "Premium pricing"
-    ]
-  },
-  {
-    id: 12,
-    name: "Google Pixel 8 Pro",
-    category: "phone",
-    price: "AED 3,499",
-    oldPrice: "AED 3,899",
-    rating: 4.6,
-    image: "https://m.media-amazon.com/images/I/71p5J8nVwOL._AC_SL1500_.jpg",
-    asin: "B0CGTDQ2XH",
-    badge: "",
-    deal: true,
-    features: [
-      "Google Tensor G3 chip",
-      "50MP main camera with AI features",
-      "Super Res Zoom up to 30x",
-      "7 years of OS and security updates",
-      "Actua display"
-    ],
-    pros: [
-      "Best-in-class AI photo editing",
-      "Clean Android experience",
-      "Long software support",
-      "Excellent camera"
-    ],
-    cons: [
-      "Tensor chip can run hot",
-      "Battery life is just okay",
-      "Charging speed is slow"
+      "Not for budget buyers"
     ]
   }
 ];
