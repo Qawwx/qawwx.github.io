@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Details | QAWWX UAE Tech Store</title>
+<meta name="description" content="Full specifications, gallery, pros and cons and live Amazon.ae buy option for curated tech products in the UAE.">
+<meta name="theme-color" content="#f6f4ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b3df0'/%3E%3Ctext x='32' y='45' font-family='Segoe UI,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--surf:#fff;--surf2:#fbf9f3;--line:#e5dfcf;--txt:#171a2e;--body:#3a4060;--mut:#646b8d;--violet:#5b3df0;--cyan:#0e7490;--amber:#b45309;--lime:#3f6212;--pink:#be185d;--grad:linear-gradient(120deg,#5b3df0,#0e9aa8 55%,#4d7c0f);--hot:linear-gradient(120deg,#d97706,#be185d);--plate:linear-gradient(140deg,#eef0ff,#e6f6f4)}
+html[data-theme=dark]{--bg:#10162b;--surf:#171f3a;--surf2:#1d2747;--line:#2b3760;--txt:#eef1ff;--body:#c6cdea;--mut:#8d97c0;--violet:#8b74ff;--cyan:#39d3ee;--amber:#ffb020;--lime:#a3e635;--pink:#ff5c9d;--grad:linear-gradient(120deg,#8b74ff,#39d3ee 55%,#a3e635);--hot:linear-gradient(120deg,#ffb020,#ff5c9d);--plate:linear-gradient(140deg,#1d2747,#16203c)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,'Segoe UI',system-ui,sans-serif;line-height:1.65}
+h1,h2,h3,h4,.logo,th{font-family:'Space Grotesk','Segoe UI',sans-serif;letter-spacing:-.02em;line-height:1.25}
+a{color:var(--cyan);text-decoration:none}
+::selection{background:var(--violet);color:#fff}
+header{position:sticky;top:0;z-index:60;background:var(--surf);border-bottom:1px solid var(--line)}
+.nav{max-width:1220px;margin:0 auto;padding:0 18px;height:60px;display:flex;align-items:center;gap:12px}
+.logo{font-size:1.25rem;font-weight:700;letter-spacing:.18em;color:var(--txt);display:flex;align-items:center;gap:9px}
+.logo i{width:12px;height:12px;border-radius:4px;background:var(--grad)}
+.nav a.back{margin-left:auto;font-size:.86rem;font-weight:600;color:var(--mut)}
+.nav a.back:hover{color:var(--txt)}
+.icobtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--txt);cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center}
+main{max-width:1220px;margin:0 auto;padding:18px}
+.crumb{font-size:.78rem;color:var(--mut);margin-bottom:14px;display:flex;gap:6px;flex-wrap:wrap}
+.crumb a{color:var(--mut)}
+.crumb a:hover{color:var(--cyan)}
+.crumb b{color:var(--txt);font-weight:600}
+.pdp{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+.gallery{position:sticky;top:76px}
+.stage{border:1px solid var(--line);border-radius:20px;background:var(--plate);height:380px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;color:var(--violet)}
+.stage svg.art{width:200px;height:200px;transition:transform .35s}
+.stage.zoom svg.art{transform:scale(1.45)}
+.stage .plate{padding:26px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.stage .plate h4{font-size:1rem;color:var(--txt)}
+.stage .plate li{font-size:.85rem;color:var(--body);margin-left:16px}
+.stage .hint{position:absolute;bottom:10px;right:12px;font-size:.68rem;color:var(--mut);background:var(--surf);border:1px solid var(--line);border-radius:100px;padding:3px 9px}
+.thumbs{display:flex;gap:10px;margin-top:12px}
+.thumb{flex:1;height:74px;border:1px solid var(--line);border-radius:14px;background:var(--surf2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--violet);transition:.2s;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.thumb svg{width:38px;height:38px}
+.thumb.on{border-color:var(--violet);box-shadow:0 0 0 2px var(--violet) inset}
+.thumb:hover{border-color:var(--cyan)}
+.buybox{border:1px solid var(--line);background:var(--surf);border-radius:20px;padding:22px;position:sticky;top:76px;display:flex;flex-direction:column;gap:12px}
+.prow{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.63rem;letter-spacing:.11em;text-transform:uppercase;padding:4px 9px;border-radius:100px;border:1px solid var(--line);color:var(--mut)}
+.chip.cat{color:var(--cyan);border-color:var(--cyan)}
+.chip.t1{color:var(--lime);border-color:var(--lime)}
+.chip.t2{color:var(--amber);border-color:var(--amber)}
+.chip.t3{color:var(--pink);border-color:var(--pink)}
+.chip.badge{background:var(--grad);color:#fff;border-color:transparent;font-weight:700}
+.buybox h1{font-size:clamp(1.4rem,3vw,1.9rem)}
+.blurb{color:var(--body);font-size:.92rem}
+.klist{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.86rem;color:var(--body)}
+.klist li{padding-left:16px;position:relative}
+.klist li:before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--grad)}
+.pricebox{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;background:var(--surf2);font-size:.82rem;color:var(--mut)}
+.pricebox b{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:.92rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:.2s;text-align:center}
+.btn.buy{background:var(--hot);color:#fff;width:100%}
+.btn.buy:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--surf);border-color:var(--line);color:var(--txt);width:100%}
+.btn.ghost:hover{border-color:var(--cyan)}
+.trust{display:flex;flex-direction:column;gap:6px;font-size:.78rem;color:var(--mut)}
+.trust span{display:flex;gap:8px;align-items:center}
+.trust i{width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none}
+.actions{display:flex;gap:8px}
+.actions button{flex:1}
+.tabs{margin-top:30px;border:1px solid var(--line);border-radius:20px;background:var(--surf);overflow:hidden}
+.tabbar{display:flex;gap:4px;padding:10px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--surf2)}
+.tabbar button{padding:9px 14px;border-radius:100px;border:1px solid transparent;background:transparent;color:var(--mut);font-family:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
+.tabbar button.on{background:var(--grad);color:#fff}
+.tabpane{display:none;padding:22px}
+.tabpane.on{display:block}
+.tabpane h3{font-size:1.05rem;margin:14px 0 8px}
+.tabpane p{color:var(--body);font-size:.9rem;margin-bottom:10px}
+.stable{width:100%;border-collapse:collapse;font-size:.86rem;table-layout:fixed;word-break:break-word}
+.stable td{padding:9px 8px;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}
+.stable td:first-child{color:var(--mut);width:38%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.col h4{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.col.good h4{color:var(--lime)}
+.col.bad h4{color:var(--pink)}
+.col ul{padding-left:16px;font-size:.86rem;color:var(--body)}
+.col.good li{margin-bottom:5px}
+.col.bad li{margin-bottom:5px}
+.verdict{border-left:3px solid var(--lime);background:var(--surf2);border-radius:0 14px 14px 0;padding:14px 16px;font-size:.9rem;color:var(--body)}
+details{border:1px solid var(--line);border-radius:12px;background:var(--surf2);padding:11px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600;font-size:.88rem;list-style:none;display:flex;justify-content:space-between;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--cyan);font-size:1.1rem}
+details[open] summary:after{content:"–"}
+details p{margin:9px 0 0;font-size:.86rem;color:var(--mut)}
+.rel{margin-top:30px}
+.rel h2{font-size:1.3rem;margin-bottom:14px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.rcard{border:1px solid var(--line);background:var(--surf);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:.2s}
+.rcard:hover{transform:translateY(-3px);border-color:var(--violet)}
+.rcard .rart{height:90px;border-radius:12px;background:var(--plate);display:flex;align-items:center;justify-content:center;color:var(--violet)}
+.rcard .rart svg{width:52px;height:52px}
+.rcard h3{font-size:.92rem}
+.rcard a{font-size:.82rem;font-weight:600;margin-top:auto}
+.disc{border-left:3px solid var(--amber);background:var(--surf2);padding:12px 14px;border-radius:0 12px 12px 0;font-size:.76rem;color:var(--mut);margin:22px 0}
+footer{border-top:1px solid var(--line);background:var(--surf);padding:22px 18px;text-align:center;font-size:.78rem;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--surf2);border:1px solid var(--cyan);color:var(--txt);padding:10px 18px;border-radius:100px;font-size:.84rem;z-index:80;opacity:0;pointer-events:none;transition:.22s}
+.toast.show{opacity:1}
+.missing{padding:60px 20px;text-align:center;color:var(--mut)}
+@media(max-width:900px){.pdp{grid-template-columns:1fr}.gallery,.buybox{position:static}.stage{height:300px}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-mouse" viewBox="0 0 64 64"><path d="M32 6c11 0 18 9 18 21v14c0 11-8 17-18 17S14 52 14 41V27C14 15 21 6 32 6Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 14v10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-kbd" viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><rect x="13" y="25" width="6" height="6" rx="1.5"/><rect x="23" y="25" width="6" height="6" rx="1.5"/><rect x="33" y="25" width="6" height="6" rx="1.5"/><rect x="43" y="25" width="6" height="6" rx="1.5"/><rect x="18" y="35" width="28" height="6" rx="2"/></g></symbol>
+<symbol id="i-ssd" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 24h14M20 31h24M20 38h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="24" r="3" fill="currentColor"/></symbol>
+<symbol id="i-mon" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 42v8M22 52h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 36l10-10 8 8 12-12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-plug" viewBox="0 0 64 64"><rect x="16" y="20" width="32" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 20v-8M38 20v-8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 28l-5 9h10l-5 9" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-batt" viewBox="0 0 64 64"><rect x="10" y="20" width="40" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 28h6v8h-6" fill="currentColor"/><path d="M30 24l-6 9h9l-6 9" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-router" viewBox="0 0 64 64"><rect x="10" y="34" width="44" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 34V22M44 34V22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="19" r="3" fill="currentColor"/><circle cx="44" cy="19" r="3" fill="currentColor"/><g fill="currentColor"><circle cx="20" cy="42" r="2.4"/><circle cx="28" cy="42" r="2.4"/><circle cx="36" cy="42" r="2.4"/></g></symbol>
+</defs></svg>
+
+<header><div class="nav">
+<a class="logo" href="index.html"><i></i>QAWWX</a>
+<a class="back" href="index.html#store">← Back to store</a>
+<button class="icobtn" id="theme" type="button" aria-label="Switch theme">☾</button>
+</div></header>
+
+<main>
+<div class="crumb" id="crumb"></div>
+<div class="pdp" id="pdp" hidden>
+  <div class="gallery">
+    <div class="stage" id="stage"></div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+  <aside class="buybox" id="buybox"></aside>
+</div>
+<div class="tabs" id="tabs" hidden>
+  <div class="tabbar" id="tabbar"></div>
+  <div id="panes"></div>
+</div>
+<section class="rel" id="rel" hidden><h2>Similar products</h2><div class="rgrid" id="rgrid"></div></section>
+<div class="disc" id="disc" hidden><strong>Affiliate disclosure:</strong> As an Amazon Associate, QAWWX earns from qualifying purchases when you buy through our links. You pay exactly the same price — Amazon pays us, not you. We never print prices; the live Amazon.ae listing always shows the current price and availability. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</div>
+<div class="missing" id="missing" hidden><h2>Product not found</h2><p style="margin:10px 0">The link may be old or the id changed.</p><a class="btn ghost" style="width:auto;display:inline-flex" href="index.html#store">Browse the store →</a></div>
+</main>
+
+<footer>© 2026 QAWWX · Independent tech reviews, Dubai UAE · <a href="mailto:weqawwx@gmail.com">weqawwx@gmail.com</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var TAG="qawwx-21";
+var ICON={Mouse:"i-mouse",Keyboard:"i-kbd",Storage:"i-ssd",Display:"i-mon",Power:"i-plug",Networking:"i-router"};
+var P=[
+{id:"logitech-mx-master-3s",name:"Logitech MX Master 3S",cat:"Mouse",tier:3,badge:"Editor's pick",blurb:"The productivity benchmark: silent clicks, electromagnetic scroll and three-device switching.",bullets:["8,000 DPI sensor, tracks on glass (4 mm+)","Quiet clicks, ~90% quieter than M3","MagSpeed scroll: 1,000 lines per second","3 devices via Bluetooth or Logi Bolt","USB-C: 1 min charge ≈ 3 hours use"],specs:[["Connection","Bluetooth LE, Logi Bolt receiver, USB-C wired"],["Buttons","7 incl. thumb wheel and gesture button"],["Battery","Up to 70 days on a full charge"],["Weight","141 g"],["Software","Logi Options+ with per-app profiles"],["Warranty","Typically 1-year limited (confirm listing)"]],pros:["Best-in-class ergonomics and scroll","Multi-device flow across Mac and Windows","Silent enough for shared offices"],cons:["Heavy for travel and small hands","Overkill for pure gaming"],verdict:"The correct buy for editors, analysts and anyone living in a spreadsheet or timeline.",box:["MX Master 3S mouse","Logi Bolt USB receiver","USB-C charging cable","Quick-start guide"],faq:[["Is it good for gaming?","It is accurate but shaped for work, not fast flicks. Gamers should look at lighter mice."],["Does it work on Mac and Windows?","Yes, with per-app profiles and Flow across both."]],q:"logitech+mx+master+3s"},
+{id:"logitech-m185",name:"Logitech M185",cat:"Mouse",tier:1,badge:"Best value",blurb:"The office workhorse: plug-and-forget nano receiver and a year of battery.",bullets:["1,000 DPI optical sensor","2.4 GHz nano receiver, no pairing","12-month battery on one AA","Compact, ambidextrous shell"],specs:[["Connection","2.4 GHz USB nano receiver"],["Buttons","3"],["Battery","1× AA, ~12 months"],["Weight","75 g without battery"],["Warranty","Typically 1-year limited"]],pros:["Instant connection, zero setup","Reliable for years at a tiny price"],cons:["Too small for large hands / palm grip","No side buttons or software"],verdict:"The default budget answer for offices and students.",box:["M185 mouse","Nano receiver","1× AA battery"],faq:[["Left-handed?","Yes, the shell is symmetrical."]],q:"logitech+m185+wireless+mouse"},
+{id:"keychron-k2-pro",name:"Keychron K2 Pro",cat:"Keyboard",tier:2,badge:"Tinkerer's pick",blurb:"75% hot-swappable mechanical with QMK/VIA — the customisable favourite.",bullets:["Hot-swappable Gateron mechanical switches","2.4G / Bluetooth 5.1 / USB-C wired","QMK + VIA remapping and macros","Mac and Windows layouts included","RGB backlight, 4,000 mAh battery"],specs:[["Layout","75% (84 keys) with arrows and function row"],["Keycaps","ABS double-shot, OSA profile"],["Polling","1,000 Hz wired"],["Battery","Up to ~200 h with backlight off"],["Warranty","Typically 1-year limited"]],pros:["True hot-swap and open-source firmware","Three connection modes"],cons:["ABS caps shine over time","Tall case wants a wrist rest for some"],verdict:"Best-value entry into a repairable, customisable mechanical board.",box:["K2 Pro keyboard","USB-C cable","Extra keycaps for Mac/Windows","Keycap and switch puller"],faq:[["Is it hot-swap?","Yes, south-facing sockets accept most 3/5-pin switches."]],q:"keychron+k2+pro+mechanical+keyboard"},
+{id:"redragon-k552-kumara",name:"Redragon K552 Kumara",cat:"Keyboard",tier:1,badge:"Budget pick",blurb:"Tenkeyless mechanical with a metal plate — the cheapest real mechanical feel.",bullets:["TKL layout, mechanical blue or red switches","Brushed metal top plate","LED backlight, splash resistance","Braided USB cable"],specs:[["Layout","Tenkeyless, 87 keys"],["Switches","Outemu blue / red, not hot-swap"],["Keycaps","ABS laser-etched"],["Rollover","Full N-key over USB"]],pros:["Real mechanical feel at budget price","Solid plate, no flex"],cons:["Blue switches are loud; no hot-swap","Caps wear shiny"],verdict:"Pick red switches if you share a room; blue only for solo use.",box:["K552 keyboard","Keycap puller"],faq:[["Loud?","Blue is very loud; choose red for shared spaces."]],q:"redragon+k552+mechanical+keyboard"},
+{id:"samsung-t7-shield-2tb",name:"Samsung T7 Shield 2TB",cat:"Storage",tier:3,badge:"Field pick",blurb:"Rugged portable NVMe: 1,050 MB/s with IP65 dust and water resistance.",bullets:["Up to 1,050 / 1,000 MB/s read / write","IP65 rated, ~3 m drop resistant","USB 3.2 Gen 2 with C-to-C and C-to-A cables","Rubberised shell, pocket size"],specs:[["Interface","USB 3.2 Gen 2 (10 Gbps)"],["Capacities","1 TB / 2 TB / 4 TB"],["Encryption","AES 256-bit hardware"],["Warranty","Typically 3-year limited"]],pros:["Fast, tough and cool-running","Hardware encryption for client work"],cons:["Needs a 10 Gbps port for full speed","Pricier than plain portables"],verdict:"The field-drive choice for photographers and video editors.",box:["T7 Shield drive","USB-C to C cable","USB-C to A cable"],faq:[["Can I edit video off it?","Yes on a 10 Gbps port for most 4K workflows."]],q:"samsung+t7+shield+portable+ssd"},
+{id:"sandisk-extreme-portable-ssd-v2",name:"SanDisk Extreme Portable SSD (V2)",cat:"Storage",tier:2,badge:"Mid pick",blurb:"The orange field drive: 1,050 MB/s with a carabiner loop and IP55 shell.",bullets:["Up to 1,050 / 1,000 MB/s read / write","IP55 splash and dust resistance","~2 m drop rated, carabiner loop","USB 3.2 Gen 2, USB-C"],specs:[["Interface","USB 3.2 Gen 2 (10 Gbps)"],["Capacities","500 GB – 4 TB"],["Encryption","256-bit AES hardware"],["Warranty","Typically 3-year limited"]],pros:["Same speed class as T7 Shield, lighter shell","Loop clips to bags and tripods"],cons:["Lower drop rating than the T7 Shield"],verdict:"Excellent mid-tier rugged drive; buy from brand-sold listings only.",box:["Extreme Portable drive","USB-C to C cable","USB-C to A adapter"],faq:[["Fake units?","Common on marketplaces — verify seller and serial."]],q:"sandisk+extreme+portable+ssd+v2"},
+{id:"sandisk-ultra-3d-1tb",name:"SanDisk Ultra 3D 1TB",cat:"Storage",tier:1,badge:"Upgrade pick",blurb:"The best SATA internal SSD — the correct upgrade for older laptops and desktops.",bullets:["Up to 560 / 530 MB/s read / write","2.5\" SATA III with 3D NAND","Silent, low power, cool running"],specs:[["Interface","SATA III 6 Gb/s"],["Capacities","250 GB – 4 TB"],["Endurance","Up to 600 TBW (1 TB class)"],["Warranty","Typically 3-year limited"]],pros:["Transforms an old machine for little money","Top of what SATA can do"],cons:["SATA ceiling — skip if you have an M.2 slot"],verdict:"Buy it for SATA-only machines; choose NVMe otherwise.",box:["Ultra 3D SSD"],faq:[["Laptop or desktop?","Both, any 2.5\" SATA bay."]],q:"sandisk+ultra+3d+ssd+1tb"},
+{id:"dell-27-inch-4k-ips-120hz",name:"Dell 27\" 4K IPS 120Hz",cat:"Display",tier:2,badge:"Work pick",blurb:"Sharp 163 PPI panel with 120Hz smoothness — the work-from-home sweet spot.",bullets:["3840×2160 IPS, 120 Hz, 4 ms","99% sRGB, HDR400-class brightness","HDMI 2.1 + DP, height-adjustable stand","Flicker-free with eye-comfort tuning"],specs:[["Size / PPI","27\" / 163 PPI"],["Panel","IPS, matte"],["Refresh","120 Hz, FreeSync Premium"],["Ergonomics","Height, tilt, swivel, pivot"]],pros:["Crisp text at 27\", smooth 120Hz","Full ergonomic stand included"],cons:["No single-cable USB-C dock on the base model"],verdict:"The correct 27\" choice for documents, design and light gaming.",box:["Monitor","Stand and base","Power cable","HDMI or DP cable (varies)"],faq:[["Good for consoles?","Yes, 4K 120Hz over HDMI 2.1."]],q:"dell+27+inch+4k+ips+120hz+monitor"},
+{id:"27-inch-1440p-ips-165hz-gaming",name:"27\" 1440p IPS 165Hz Gaming",cat:"Display",tier:2,badge:"Gaming pick",blurb:"The esports sweet spot: 109 PPI sharpness with high-refresh smoothness.",bullets:["2560×1440 IPS, 165–180 Hz class","1 ms GtG, adaptive sync","DisplayPort 1.4 + 2× HDMI"],specs:[["Size / PPI","27\" / 109 PPI"],["Panel","IPS, matte"],["HDR","Entry-level HDR10 signal"],["Stand","Confirm height-adjust on listing"]],pros:["Best balance of sharpness and speed","Easier to drive than 4K"],cons:["HDR is marketing-level at this tier"],verdict:"Pick this over 4K if your GPU is mid-range and you game daily.",box:["Monitor","Stand","Power and video cables (varies)"],faq:[["1440p or 4K?","1440p for speed on mid GPUs; 4K for sharpness on strong GPUs."]],q:"27+inch+qhd+ips+165hz+gaming+monitor"},
+{id:"anker-735-ganprime-65w",name:"Anker 735 GaNPrime 65W",cat:"Power",tier:2,badge:"Travel pick",blurb:"One pocket brick for phone, tablet and ultrabook — 2× USB-C + 1× USB-A.",bullets:["65W max with GaN efficiency","3 ports with smart power sharing","PD 3.0 / PPS for fast Android charging"],specs:[["Ports","2× USB-C, 1× USB-A"],["Single-port max","65W USB-C"],["Sharing","~45W + 20W with two devices"],["Size","Roughly half a legacy 65W brick"]],pros:["Replaces three chargers in one bag slot","PPS covers Samsung fast-charge"],cons:["Not enough for 90W+ laptops under load"],verdict:"The default travel charger for phone + ultrabook users.",box:["735 charger"],faq:[["Charge a laptop?","Yes up to 65W — fine for ultrabooks."]],q:"anker+735+gan+65w+charger"},
+{id:"anker-powercore-20-000-mah-pd",name:"Anker PowerCore 20,000 mAh PD",cat:"Power",tier:1,badge:"Cabin-safe",blurb:"≈74 Wh — comfortably under the 100 Wh cabin-baggage limit for UAE flyers.",bullets:["20,000 mAh (≈74 Wh), cabin-safe","PD input + output, USB-C and USB-A","Charges a phone roughly 4 times"],specs:[["Capacity","20,000 mAh / ≈74 Wh"],["Output","USB-C PD + USB-A"],["Recharge","USB-C PD input"],["Flight rule","Cabin baggage only; never checked"]],pros:["Airline-friendly capacity","Reliable cells and protection circuit"],cons:["Too heavy for daily pocket carry"],verdict:"The travel bank to keep in your hand luggage.",box:["PowerCore bank","USB-C cable"],faq:[["Allowed on flights?","Yes in cabin baggage; never in checked luggage."]],q:"anker+powercore+20000mah+pd"},
+{id:"wi-fi-6-mesh-system-2-pack",name:"Wi-Fi 6 Mesh System (2-pack)",cat:"Networking",tier:2,badge:"Coverage pick",blurb:"One network name across the flat — the fix for concrete-wall dead zones.",bullets:["AX3000-class dual-band Wi-Fi 6","Dedicated backhaul on many kits","App setup, guest network, parent controls","Gigabit Ethernet ports per node"],specs:[["Coverage","~2–3 rooms per node in UAE block walls"],["Backhaul","Wireless; wired preferred if ports exist"],["Clients","50+ devices typical"]],pros:["Seamless roaming, one SSID","Beats any cheap extender"],cons:["A wired AP still wins if Ethernet exists"],verdict:"Two nodes solve most UAE apartment dead bedrooms.",box:["2× mesh nodes","Power adapters","Ethernet cable"],faq:[["Extender or mesh?","Mesh — extenders halve throughput on one band."]],q:"wifi+6+mesh+system+2+pack"}
+];
+
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+var root=document.documentElement;
+(function(){var s=null;try{s=localStorage.getItem("qawwx-theme")}catch(e){}if(s)root.setAttribute("data-theme",s);
+function p(){$("theme").textContent=root.getAttribute("data-theme")==="light"?"☾":"☀"}p();
+$("theme").addEventListener("click",function(){var n=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",n);try{localStorage.setItem("qawwx-theme",n)}catch(e){}p()});})();
+
+var toast=$("toast"),tt;
+function say(m){toast.textContent=m;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("show")},2000)}
+
+var id=(new URLSearchParams(location.search).get("p")||"").toLowerCase();
+var prod=null;
+for(var i=0;i<P.length;i++){if(P[i].id===id)prod=P[i]}
+if(!prod){$("missing").hidden=false;document.title="Product not found | QAWWX";}
+else{
+ document.title=prod.name+" — Specs, Review &amp; Where to Buy | QAWWX";
+ var icon=ICON[prod.cat]||"i-ssd";
+ $("crumb").innerHTML='<a href="index.html">Home</a> / <a href="index.html#store">Store</a> / <a href="index.html#store">'+esc(prod.cat)+'</a> / <b>'+esc(prod.name)+'</b>';
+
+ var plates=[
+  {label:"Overview",html:'<svg class="art" aria-hidden="true"><use href="#'+icon+'"/></svg><span class="hint">Click to zoom</span>'},
+  {label:"Key features",html:'<div class="plate"><h4>Key features</h4><ul>'+prod.bullets.slice(0,4).map(function(b){return "<li>"+esc(b)+"</li>"}).join("")+'</ul></div>'},
+  {label:"In the box",html:'<div class="plate"><h4>What is in the box</h4><ul>'+prod.box.map(function(b){return "<li>"+esc(b)+"</li>"}).join("")+'</ul></div>'},
+  {label:"Spec sheet",html:'<div class="plate"><h4>At a glance</h4><ul>'+prod.specs.slice(0,4).map(function(s){return "<li><b>"+esc(s[0])+":</b> "+esc(s[1])+"</li>"}).join("")+'</ul></div>'}
+ ];
+ var stage=$("stage"),thumbs=$("thumbs");
+ function show(n){
+  stage.innerHTML=plates[n].html;stage.classList.remove("zoom");
+  Array.prototype.forEach.call(thumbs.children,function(t,i){t.classList.toggle("on",i===n)});
+ }
+ plates.forEach(function(pl,n){
+  var t=document.createElement("button");t.type="button";t.className="thumb";t.setAttribute("aria-label",pl.label);
+  t.innerHTML=(n===0?'<svg aria-hidden="true"><use href="#'+icon+'"/></svg>':esc(pl.label));
+  t.addEventListener("click",function(){show(n)});
+  thumbs.appendChild(t);
+ });
+ show(0);
+ stage.addEventListener("click",function(){stage.classList.toggle("zoom")});
+
+ var buy="https://www.amazon.ae/s?k="+prod.q+"&tag="+TAG;
+ $("buybox").innerHTML=
+  '<div class="prow"><span class="chip cat">'+esc(prod.cat)+'</span><span class="chip t'+prod.tier+'">'+(prod.tier===1?"Budget":prod.tier===2?"Mid-range":"Premium")+'</span><span class="chip badge">'+esc(prod.badge)+'</span></div>'+
+  '<h1>'+esc(prod.name)+'</h1>'+
+  '<p class="blurb">'+esc(prod.blurb)+'</p>'+
+  '<ul class="klist">'+prod.bullets.map(function(b){return "<li>"+esc(b)+"</li>"}).join("")+'</ul>'+
+  '<div class="pricebox"><b>Price:</b> always live on Amazon.ae — we never print numbers that go stale. Click below to see today\'s price, stock and delivery options.</div>'+
+  '<a class="btn buy" href="'+buy+'" rel="nofollow sponsored noopener" target="_blank">Buy on Amazon.ae ↗</a>'+
+  '<a class="btn ghost" href="https://www.amazon.ae/deals?tag='+TAG+'" rel="nofollow sponsored noopener" target="_blank">Check today\'s deals</a>'+
+  '<div class="actions"><button class="btn ghost" id="copy" type="button">⧉ Copy link</button><button class="btn ghost" id="share" type="button">↗ Share</button></div>'+
+  '<div class="trust"><span><i></i>Sold &amp; shipped by Amazon.ae or listed sellers</span><span><i></i>Warranty terms shown on the listing</span><span><i></i>Free returns per Amazon.ae policy on eligible items</span></div>';
+ $("copy").addEventListener("click",function(){
+  var u=location.href;
+  function ok(){say("Link copied")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok).catch(ok)}else{ok()}
+ });
+ $("share").addEventListener("click",function(){
+  if(navigator.share){navigator.share({title:prod.name,text:prod.blurb,url:location.href}).catch(function(){})}
+  else{say("Use Copy link instead")}
+ });
+
+ var tabs=[["overview","Overview"],["specs","Full specifications"],["proscons","Pros & cons"],["faq","FAQ"]];
+ var panes=$("panes");
+ tabs.forEach(function(t,n){
+  var b=document.createElement("button");b.type="button";b.textContent=t[1];if(n===0)b.className="on";
+  b.addEventListener("click",function(){
+   Array.prototype.forEach.call($("tabbar").children,function(x){x.classList.remove("on")});b.classList.add("on");
+   Array.prototype.forEach.call(panes.children,function(p){p.classList.toggle("on",p.getAttribute("data-t")===t[0])});
+  });
+  $("tabbar").appendChild(b);
+ });
+ panes.innerHTML=
+  '<div class="tabpane on" data-t="overview"><p>'+esc(prod.blurb)+' '+esc(prod.verdict)+'</p><div class="verdict"><strong>QAWWX verdict:</strong> '+esc(prod.verdict)+'</div></div>'+
+  '<div class="tabpane" data-t="specs"><table class="stable">'+prod.specs.map(function(s){return "<tr><td>"+esc(s[0])+"</td><td>"+esc(s[1])+"</td></tr>"}).join("")+'</table><p style="margin-top:10px;font-size:.76rem;color:var(--mut)">Specifications are manufacturer-published and can vary by capacity and regional variant. Confirm on the live listing.</p></div>'+
+  '<div class="tabpane" data-t="proscons"><div class="two"><div class="col good"><h4>Pros</h4><ul>'+prod.pros.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ul></div><div class="col bad"><h4>Cons</h4><ul>'+prod.cons.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ul></div></div></div>'+
+  '<div class="tabpane" data-t="faq">'+prod.faq.map(function(f){return "<details><summary>"+esc(f[0])+"</summary><p>"+esc(f[1])+"</p></details>"}).join("")+'</div>';
+
+ var rel=P.filter(function(x){return x.cat===prod.cat&&x.id!==prod.id}).concat(P.filter(function(x){return x.cat!==prod.cat})).slice(0,3);
+ $("rgrid").innerHTML=rel.map(function(r){
+  return '<div class="rcard"><div class="rart"><svg aria-hidden="true"><use href="#'+(ICON[r.cat]||"i-ssd")+'"/></svg></div><h3>'+esc(r.name)+'</h3><a href="product.html?p='+r.id+'">View details →</a></div>';
+ }).join("");
+
+ $("pdp").hidden=false;$("tabs").hidden=false;$("rel").hidden=false;$("disc").hidden=false;
+}
+})();
+</script>
+</body>
+</html>
