@@ -7,23 +7,18 @@
 <link rel="stylesheet" href="style.css">
 <style>
   .product-detail { display: flex; gap: 40px; padding: 40px 20px; max-width: 1000px; margin: 0 auto; flex-wrap: wrap; }
-  .product-image-box { flex: 1; min-width: 300px; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; height: fit-content; position: sticky; top: 100px; }
-  .product-image-box img { max-width: 100%; border-radius: 8px; }
+  .product-image-box { flex: 1; min-width: 300px; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; }
+  .product-image-box img { max-width: 100%; height: 400px; object-fit: contain; }
   .product-info-box { flex: 1.5; min-width: 300px; }
   .product-info-box h1 { font-size: 2rem; margin-bottom: 10px; color: #111; line-height: 1.2; }
-  .product-info-box .rating { color: #f59e0b; font-size: 1.2rem; margin-bottom: 15px; font-weight: bold; }
+  .rating { color: #f59e0b; font-size: 1.2rem; margin-bottom: 15px; font-weight: bold; }
   .price-box { margin-bottom: 20px; }
-  .price-box .price { font-size: 2rem; color: #e11d48; font-weight: bold; margin-right: 10px; }
-  .price-box .old-price { font-size: 1.2rem; color: #999; text-decoration: line-through; }
-  
+  .price { font-size: 2rem; color: #e11d48; font-weight: bold; margin-right: 10px; }
+  .old-price { font-size: 1.2rem; color: #999; text-decoration: line-through; }
   .section-title { font-size: 1.3rem; color: #111; margin: 25px 0 15px 0; border-bottom: 2px solid #f1f3f5; padding-bottom: 8px; }
   .list-group { list-style: none; padding: 0; margin: 0; }
   .list-group li { padding: 8px 0 8px 25px; position: relative; font-size: 1.05rem; color: #444; border-bottom: 1px solid #f8f9fa; }
-  
-  /* Features check icon */
   .list-group.features li::before { content: '✅'; position: absolute; left: 0; top: 8px; font-size: 0.9rem; }
-  
-  /* Pros & Cons side by side */
   .pros-cons { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 15px; }
   .pc-box { flex: 1; min-width: 250px; padding: 20px; border-radius: 10px; }
   .pros-box { background: #f0fdf4; border: 1px solid #bbf7d0; }
@@ -34,19 +29,15 @@
   .pc-box .list-group li { border-bottom: none; padding-bottom: 5px; padding-top: 5px; }
   .pros-box .list-group li::before { content: '✔'; color: #166534; position: absolute; left: 0; font-weight: bold; }
   .cons-box .list-group li::before { content: '✖'; color: #991b1b; position: absolute; left: 0; font-weight: bold; }
-
-  .buy-sticky { background: #111; color: white; padding: 18px 30px; border-radius: 8px; text-decoration: none; font-size: 1.2rem; font-weight: bold; display: block; text-align: center; transition: 0.2s; margin-top: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-  .buy-sticky:hover { background: #e11d48; transform: translateY(-2px); }
-
+  .buy-sticky { background: #111; color: white; padding: 18px 30px; border-radius: 8px; text-decoration: none; font-size: 1.2rem; font-weight: bold; display: block; text-align: center; transition: 0.2s; margin-top: 30px; }
+  .buy-sticky:hover { background: #e11d48; }
   @media (max-width: 768px) {
-    .product-image-box { position: relative; top: 0; }
+    .product-image-box img { height: 250px; }
     .product-info-box h1 { font-size: 1.6rem; }
-    .price-box .price { font-size: 1.6rem; }
   }
 </style>
 </head>
 <body>
-
 <header class="site-header">
   <div class="container header-inner">
     <a href="index.html" class="logo">QAWWX</a>
@@ -64,49 +55,42 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p>© 2025 QAWWX. As an Amazon Associate we earn from qualifying purchases.</p>
+    <p>© 2026 QAWWX. As an Amazon Associate we earn from qualifying purchases.</p>
   </div>
 </footer>
 
-<!-- Product Data Load -->
 <script src="products.js"></script>
 <script>
+  // URL se ID nikalna
   const urlParams = new URLSearchParams(window.location.search);
   const productId = parseInt(urlParams.get('id'));
   const container = document.getElementById('productContainer');
 
   if (productId) {
+    // products.js se product dhoondna
     const product = PRODUCTS.find(p => p.id === productId);
     
     if (product) {
       document.title = product.name + " — QAWWX";
       const amazonUrl = `https://www.amazon.ae/dp/${product.asin}?tag=qawwx-21`;
       
-      // Generate HTML for Features list
       const featuresHTML = product.features.map(f => `<li>${f}</li>`).join('');
-      
-      // Generate HTML for Pros list
       const prosHTML = product.pros.map(p => `<li>${p}</li>`).join('');
-      
-      // Generate HTML for Cons list
       const consHTML = product.cons.map(c => `<li>${c}</li>`).join('');
 
       container.innerHTML = `
         <div class="product-image-box">
           <img src="${product.image}" alt="${product.name}">
         </div>
-        
         <div class="product-info-box">
           <h1>${product.name}</h1>
           <div class="rating">★ ${product.rating} / 5.0</div>
-          
           <div class="price-box">
             <span class="price">${product.price}</span>
             <span class="old-price">${product.oldPrice}</span>
           </div>
-          
           <a href="${amazonUrl}" target="_blank" rel="noopener" class="buy-sticky">
-            🛒 Buy on Amazon (AED)
+            🛒 Buy on Amazon
           </a>
 
           <h2 class="section-title">Key Features</h2>
@@ -118,15 +102,11 @@
           <div class="pros-cons">
             <div class="pc-box pros-box">
               <h3>Pros</h3>
-              <ul class="list-group">
-                ${prosHTML}
-              </ul>
+              <ul class="list-group">${prosHTML}</ul>
             </div>
             <div class="pc-box cons-box">
               <h3>Cons</h3>
-              <ul class="list-group">
-                ${consHTML}
-              </ul>
+              <ul class="list-group">${consHTML}</ul>
             </div>
           </div>
           
@@ -136,10 +116,10 @@
         </div>
       `;
     } else {
-      container.innerHTML = `<h2 style="text-align:center; width:100%;">Product not found!</h2>`;
+      container.innerHTML = `<h2 style="text-align:center; width:100%; padding:50px;">Product not found!</h2>`;
     }
   } else {
-    container.innerHTML = `<h2 style="text-align:center; width:100%;">No product selected. <a href="index.html">Go back</a></h2>`;
+    container.innerHTML = `<h2 style="text-align:center; width:100%; padding:50px;">No product selected. <a href="index.html">Go back</a></h2>`;
   }
 </script>
 </body>
