@@ -119,6 +119,8 @@ select.fchip{padding:8px 10px}
 .mail{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--surf2);padding:9px 14px;border-radius:11px;font-weight:600;color:var(--txt);font-size:.88rem}
 .mail:hover{border-color:var(--cyan)}
 .disc{border-left:3px solid var(--amber);background:var(--surf2);padding:12px 14px;border-radius:0 12px 12px 0;font-size:.78rem;color:var(--mut);margin:18px 0}
+.warn{display:none;border-left:3px solid var(--pink);background:var(--surf2);padding:12px 14px;border-radius:0 12px 12px 0;font-size:.82rem;color:var(--pink);margin:14px 0}
+.warn.show{display:block}
 footer{border-top:1px solid var(--line);background:var(--surf);margin-top:34px;padding:26px 18px}
 .fin{max-width:1220px;margin:0 auto;text-align:center;font-size:.8rem;color:var(--mut);display:flex;flex-direction:column;gap:9px}
 .flinks{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
@@ -128,9 +130,8 @@ footer{border-top:1px solid var(--line);background:var(--surf);margin-top:34px;p
 .fab.show{opacity:1;pointer-events:auto}
 .empty{display:none;text-align:center;padding:30px;border:1px dashed var(--line);border-radius:16px;color:var(--mut)}
 .empty.show{display:block}
-@media(max-width:980px){.hero{grid-template-columns:1fr}.dealbox{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.nl{position:fixed;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--surf);border-bottom:1px solid var(--line);padding:9px;display:none}.nl.open{display:flex}.burger{display:flex}.about{grid-template-columns:1fr}.hero{padding-top:28px}.dealbox{grid-template-columns:1fr 1fr}}
-@media(max-width:460px){.dealbox{grid-template-columns:1fr}}
+@media(max-width:980px){.hero{grid-template-columns:1fr}}
+@media(max-width:760px){.nl{position:fixed;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--surf);border-bottom:1px solid var(--line);padding:9px;display:none}.nl.open{display:flex}.burger{display:flex}.about{grid-template-columns:1fr}.hero{padding-top:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -195,6 +196,7 @@ footer{border-top:1px solid var(--line);background:var(--surf);margin-top:34px;p
 
 <section class="sec" id="store">
 <div class="shead"><h2>The store</h2><p>Click any product for pictures, full specs and the buy box. Prices are always live on Amazon.ae.</p></div>
+<div class="warn" id="warn">⚠ Only <b id="warncount">0</b> product cards found in the file. The HTML was cut off during paste — re-upload the file using <b>Add file → Upload files</b> instead of pasting.</div>
 <div class="toolbar">
 <div class="chips" id="cats"><button class="fchip on" data-cat="All" type="button">All</button><button class="fchip" data-cat="Mouse" type="button">Mouse</button><button class="fchip" data-cat="Keyboard" type="button">Keyboard</button><button class="fchip" data-cat="Storage" type="button">Storage</button><button class="fchip" data-cat="Display" type="button">Display</button><button class="fchip" data-cat="Power" type="button">Power</button><button class="fchip" data-cat="Networking" type="button">Networking</button></div>
 <select id="sort" class="fchip" aria-label="Sort products"><option value="def">Featured</option><option value="az">Name A–Z</option><option value="t1">Budget first</option><option value="t3">Premium first</option></select>
@@ -206,5 +208,4 @@ footer{border-top:1px solid var(--line);background:var(--surf);margin-top:34px;p
 <div class="tile"><svg aria-hidden="true"><use href="#i-mouse"/></svg><b>Mouse</b></div>
 <div class="pbody"><div class="prow"><span class="chip cat">Mouse</span><span class="chip t3">Premium</span></div>
 <h3>Logitech MX Master 3S</h3><p class="pdesc">Silent clicks, MagSpeed scroll, 3-device switching.</p>
-<ul class="specs"><li>8,000 DPI, tracks on glass</li><li>~90% quieter clicks</li><li>70-day battery, USB-C</li></ul>
-<div class="pactions"><a class="btn ghost sm" href="product.html?p=logitech-mx-master-3s">Details &amp; pictures</a><a class="btn buy sm" href="https://www.amazon.ae/s?k=logitech+mx+master+3s&tag=
+<ul class="specs"><li>8,000 DPI, tracks on 
