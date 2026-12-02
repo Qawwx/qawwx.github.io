@@ -1,11 +1,11 @@
 const AFFILIATE_TAG = "qawwx-21";
 const grid = document.getElementById("productGrid");
 const dealsGrid = document.getElementById("dealsGrid");
-const dealsTitle = document.getElementById("dealsTitle");
 const dealsSection = document.getElementById("deals");
 const searchInput = document.getElementById("searchInput");
 const noResults = document.getElementById("noResults");
 const filterBtns = document.querySelectorAll(".filter-btn");
+const productsSection = document.getElementById("products"); // Scroll target
 
 let activeCat = "all";
 let searchTerm = "";
@@ -52,7 +52,6 @@ function render() {
   grid.innerHTML = filtered.map(cardHTML).join("");
   noResults.style.display = filtered.length ? "none" : "block";
 
-  // Agar search ya filter active hai, toh Deals section chhupa do
   if (activeCat !== "all" || searchTerm !== "") {
     dealsSection.style.display = "none";
   } else {
@@ -68,6 +67,9 @@ filterBtns.forEach(btn => {
     btn.classList.add("active");
     activeCat = btn.dataset.cat;
     render();
+    
+    // SMOOTH SCROLL: Filter dabane par products section par smooth scroll karega
+    productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
 
