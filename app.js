@@ -1,4 +1,6 @@
 const AFFILIATE_TAG = "qawwx-21";
+
+// DOM Elements
 const grid = document.getElementById("productGrid");
 const dealsGrid = document.getElementById("dealsGrid");
 const dealsSection = document.getElementById("deals");
@@ -8,6 +10,11 @@ const filterBtns = document.querySelectorAll(".filter-btn");
 
 let activeCat = "all";
 let searchTerm = "";
+
+// Check karein ki PRODUCTS load hua ya nahi
+if (typeof PRODUCTS === 'undefined') {
+  console.error("products.js load nahi hui hai! Check karein.");
+}
 
 function amazonLink(asin) {
   return `https://www.amazon.ae/dp/${asin}?tag=${AFFILIATE_TAG}`;
@@ -42,9 +49,9 @@ function cardHTML(p) {
 }
 
 function render() {
-  if (!grid) return;
-  
-  // Filter Logic (Search aur Category dono handle karta hai)
+  // Agar PRODUCTS undefined hai toh yahin ruk jao
+  if (typeof PRODUCTS === 'undefined') return;
+
   const filtered = PRODUCTS.filter(p => {
     const pCat = p.category ? p.category.toLowerCase().trim() : "";
     const currentCat = activeCat.toLowerCase().trim();
@@ -56,11 +63,14 @@ function render() {
     return matchCat && matchSearch;
   });
 
-  // Products ko screen par render karna
-  grid.innerHTML = filtered.map(cardHTML).join("");
-  if (noResults) noResults.style.display = filtered.length ? "none" : "block";
+  if (grid) {
+    grid.innerHTML = filtered.map(cardHTML).join("");
+  }
+  
+  if (noResults) {
+    noResults.style.display = filtered.length ? "none" : "block";
+  }
 
-  // Deals Section ko manage karna
   if (dealsSection) {
     if (activeCat !== "all" || searchTerm !== "") {
       dealsSection.style.display = "none";
@@ -74,7 +84,6 @@ function render() {
   }
 }
 
-// Filter Buttons par click ka event
 filterBtns.forEach(btn => {
   btn.addEventListener("click", () => {
     filterBtns.forEach(b => b.classList.remove("active"));
@@ -82,7 +91,6 @@ filterBtns.forEach(btn => {
     activeCat = btn.dataset.cat;
     render();
     
-    // Filter click karne par smooth scroll
     const productSection = document.getElementById("products");
     if (productSection) {
       productSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -90,7 +98,6 @@ filterBtns.forEach(btn => {
   });
 });
 
-// Search bar mein type karne ka event
 if (searchInput) {
   searchInput.addEventListener("input", e => {
     searchTerm = e.target.value;
@@ -98,5 +105,4 @@ if (searchInput) {
   });
 }
 
-// Shuru mein load karna
 render();
