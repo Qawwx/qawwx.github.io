@@ -5,15 +5,16 @@ const dealsSection = document.getElementById("deals");
 const searchInput = document.getElementById("searchInput");
 const noResults = document.getElementById("noResults");
 const filterBtns = document.querySelectorAll(".filter-btn");
-const productsSection = document.getElementById("products"); // Scroll target
 
 let activeCat = "all";
 let searchTerm = "";
 
+// Amazon Link Generator
 function amazonLink(asin) {
   return `https://www.amazon.ae/dp/${asin}?tag=${AFFILIATE_TAG}`;
 }
 
+// Card Design
 function cardHTML(p) {
   const badge = p.badge ? `<span class="badge">${p.badge}</span>` : "";
   const old = p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : "";
@@ -42,7 +43,10 @@ function cardHTML(p) {
   `;
 }
 
+// Main Render Function
 function render() {
+  if (!grid) return; // Safety check
+  
   const filtered = PRODUCTS.filter(p => {
     const matchCat = activeCat === "all" || p.category === activeCat;
     const matchSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase());
@@ -50,17 +54,23 @@ function render() {
   });
 
   grid.innerHTML = filtered.map(cardHTML).join("");
-  noResults.style.display = filtered.length ? "none" : "block";
+  if (noResults) noResults.style.display = filtered.length ? "none" : "block";
 
-  if (activeCat !== "all" || searchTerm !== "") {
-    dealsSection.style.display = "none";
-  } else {
-    dealsSection.style.display = "block";
-    const deals = PRODUCTS.filter(p => p.deal);
-    dealsGrid.innerHTML = deals.map(cardHTML).join("");
+  // Deals section ko hide/show karna
+  if (dealsSection) {
+    if (activeCat !== "all" || searchTerm !== "") {
+      dealsSection.style.display = "none";
+    } else {
+      dealsSection.style.display = "block";
+      if (dealsGrid) {
+        const deals = PRODUCTS.filter(p => p.deal);
+        dealsGrid.innerHTML = deals.map(cardHTML).join("");
+      }
+    }
   }
 }
 
+// Filter Buttons Click Logic
 filterBtns.forEach(btn => {
   btn.addEventListener("click", () => {
     filterBtns.forEach(b => b.classList.remove("active"));
@@ -68,14 +78,21 @@ filterBtns.forEach(btn => {
     activeCat = btn.dataset.cat;
     render();
     
-    // SMOOTH SCROLL: Filter dabane par products section par smooth scroll karega
-    productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // SCROLL FIX: Jab filter click ho, toh page products tak scroll ho jaye
+    const productSection = document.getElementById("products");
+    if (productSection) {
+      productSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
 });
 
-searchInput.addEventListener("input", e => {
-  searchTerm = e.target.value;
-  render();
-});
+// Search Logic
+if (searchInput) {
+  searchInput.addEventListener("input", e => {
+    searchTerm = e.target.value;
+    render();
+  });
+}
 
+// Pehli baar load karo
 render();
