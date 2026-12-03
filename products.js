@@ -224,13 +224,24 @@ const PRODUCTS = [
     features: ["2TB Capacity", "1050MB/s Read", "IP65 Rated"],
     pros: ["Huge storage", "Fast"], cons: ["Can get warm"]
   },
-  {
-    id: 31, name: "SanDisk Extreme Portable 4TB", category: "ssd", price: "AED 1,500", oldPrice: "AED 1,799", rating: 4.6, badge: "Massive", deal: true, asin: "B09VPHVT2Z",
-    image: "https://images.unsplash.com/photo-1574060701523-4932411f90f8?auto=format&fit=crop&w=600&q=80",
-    description: "Carry your entire library anywhere.",
-    features: ["4TB Capacity", "1050MB/s Read", "IP65 Rated"],
-    pros: ["Huge capacity", "Rugged"], cons: ["Expensive"]
-  },
+ {
+  id: 31, // (Ya jo bhi ID aapke products.js mein SanDisk 1TB/2TB ke liye ho)
+  name: "SanDisk Portable SSD 1TB (Standard V3)", // Naam apne hisaab se check kar lein
+  category: "ssd",
+  price: "AED 588",
+  oldPrice: "AED 650",
+  rating: 4.5,
+  image: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=600&q=80",
+  
+  // ASIN YAHAN UPDATE KAREIN
+  asin: "B0H3XD9351", 
+  
+  badge: "Everyday",
+  deal: true,
+  description: "Simple, fast, and portable for everyday transfers.",
+  features: ["1TB Capacity", "800MB/s Read", "USB-C"],
+  pros: ["Great entry price", "Compact"], cons: ["Not as fast as Extreme"]
+},
 {
   id: 32,
   name: "SanDisk Portable SSD 2TB (V3)",
