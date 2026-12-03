@@ -122,5 +122,40 @@ const PRODUCTS = [
       "Integrated graphics not for heavy gaming", 
       "Display could be brighter"
     ]
+  }  ,
+  {
+    id: 5,
+    name: "Tzowla Laptop Travel Backpack (Water Resistant & Anti-Theft)",
+    category: "accessories",
+    price: "AED 129",
+    oldPrice: "AED 179",
+    rating: 4.6,
+    badge: "Travel Essential",
+    deal: true,
+    
+    // Aapka Affiliate Short Link
+    asin: "https://link.amazon/B03Frit1f",
+    
+    // Aapki upload ki hui image
+    image: "b1.jpg",
+    
+    description: "A stylish and durable laptop backpack designed for travel and daily commutes. Features a water-resistant exterior, anti-theft pockets, and a dedicated compartment for laptops up to 17.3 inches.",
+    features: [
+      "Fits 15.6-17.3 inch Laptops", 
+      "Water Resistant Material", 
+      "Anti-Theft Design with Hidden Pockets", 
+      "USB Charging Port",
+      "Comfortable Airflow Back Design"
+    ],
+    pros: [
+      "Very spacious with lots of pockets", 
+      "Great water resistance", 
+      "Comfortable to wear for long periods",
+      "Excellent value for money"
+    ],
+    cons: [
+      "Can be a bit bulky when fully packed", 
+      "Zippers can be slightly stiff at first"
+    ]
   }
 ];
