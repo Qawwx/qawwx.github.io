@@ -87,5 +87,40 @@ const PRODUCTS = [
       "Build quality is mostly plastic", 
       "Not as premium as Sony or Bose"
     ]
+  }  ,
+  {
+    id: 4,
+    name: "ASUS Vivobook 15 Slim Laptop (Cool Silver)",
+    category: "laptop",
+    price: "AED 2,199",
+    oldPrice: "AED 2,599",
+    rating: 4.5,
+    badge: "Best Value",
+    deal: true,
+    
+    // Aapka Affiliate Short Link
+    asin: "https://link.amazon/B044K6j72",
+    
+    // Aapki upload ki hui image
+    image: "l1.jpg",
+    
+    description: "The ASUS Vivobook 15 combines powerful performance with a sleek, lightweight design. Featuring an Intel Core 7 processor and a stunning FHD display, it's perfect for both work and entertainment on the go.",
+    features: [
+      "15.6-inch FHD (1920 x 1080) Display", 
+      "Intel Core 7 150U Processor", 
+      "16GB RAM & 512GB SSD", 
+      "Intel Graphics",
+      "Windows 11 Home"
+    ],
+    pros: [
+      "Excellent performance for the price", 
+      "Sleek and lightweight design", 
+      "Fast SSD storage", 
+      "Good battery life"
+    ],
+    cons: [
+      "Integrated graphics not for heavy gaming", 
+      "Display could be brighter"
+    ]
   }
 ];
