@@ -8,41 +8,33 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
   body { background: #f4f5f7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .admin-container { max-width: 750px; margin: 30px auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-  
+  .admin-container { max-width: 700px; margin: 30px auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
   .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
   .admin-header h2 { margin: 0; color: #111; font-weight: 800; font-size: 1.3rem; }
 
-  .box { border: 1px solid #eaeaea; padding: 15px; border-radius: 10px; margin-bottom: 15px; background: #fafafa; }
-  .box-title { font-size: 0.95rem; font-weight: 700; color: #4c1d95; margin-bottom: 12px; border-bottom: 1px dashed #ddd; padding-bottom: 5px; }
+  .box { border: 2px dashed #eaeaea; padding: 15px; border-radius: 8px; margin-bottom: 15px; background: #fafafa; }
+  .box-title { font-weight: 700; color: #4c1d95; margin-bottom: 10px; font-size: 0.9rem; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
   
   .form-group { margin-bottom: 12px; }
-  .form-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.8rem; color: #444; }
-  .form-group input, .form-group select, .form-group textarea { 
-    width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: inherit; font-size: 0.9rem; outline: none; background: #fff;
-  }
-  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #e11d48; }
+  .form-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.85rem; color: #444; }
+  .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: inherit; font-size: 0.9rem; outline: none; }
+  .form-group textarea { font-family: monospace; height: 180px; }
+  .form-group input:focus, .form-group textarea:focus { border-color: #e11d48; }
 
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  
-  /* Image Upload Area */
-  .image-upload-area { text-align: center; padding: 10px; }
+  /* Image Upload */
+  .image-upload-area { text-align: center; border: 1px dashed #ccc; border-radius: 6px; padding: 10px; background: #fff; }
   .image-upload-area input[type="file"] { display: none; }
-  .upload-btn { display: inline-block; background: #111; color: #fff; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 600; }
-  .image-preview { max-width: 100px; max-height: 100px; display: none; border-radius: 6px; margin: 10px auto 0; }
-  #uploadStatus { font-size: 0.8rem; margin-top: 5px; font-weight: bold; }
+  .upload-btn { display: inline-block; background: #111; color: #fff; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+  .image-preview { max-width: 60px; max-height: 60px; display: none; border-radius: 4px; margin: 5px auto 0; }
+  #uploadStatus { font-size: 0.75rem; margin-top: 5px; font-weight: bold; }
 
-  .btn-save { background: #e11d48; color: #fff; border: none; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1rem; margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.2s; }
+  .btn-save { background: #e11d48; color: #fff; border: none; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1rem; margin-top: 10px; }
   .btn-save:hover { background: #be123c; }
   
   .output-box { margin-top: 20px; display: none; background: #1e1e1e; padding: 15px; border-radius: 8px; }
   .output-box h3 { color: #fff; font-size: 0.9rem; margin-bottom: 10px; }
   .output-box textarea { width: 100%; height: 200px; background: #000; color: #00ff00; font-family: monospace; padding: 10px; border-radius: 6px; border: none; font-size: 0.85rem; }
-  .btn-copy { background: #4c1d95; color: #fff; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; }
-  
-  @media (max-width: 600px) {
-    .row-2 { grid-template-columns: 1fr; gap: 0; }
-  }
+  .btn-copy { background: #4c1d95; color: #fff; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; width: 100%; }
 </style>
 </head>
 <body>
@@ -53,73 +45,40 @@
     <a href="index.html" style="font-size:0.85rem; color:#4c1d95; font-weight:600;">Store &rarr;</a>
   </div>
   
-  <!-- BOX 1: Saari Text Details -->
+  <!-- BADA BOX: Saari details ek saath -->
   <div class="box">
-    <div class="box-title"><i class="fas fa-edit"></i> Product Details & Pricing</div>
+    <div class="box-title"><i class="fas fa-edit"></i> Product Details (Copy & Paste)</div>
     
     <div class="form-group">
       <label>Product Name</label>
       <input type="text" id="pName" placeholder="e.g. SanDisk 1TB Portable SSD">
     </div>
-    
-    <div class="row-2">
-      <div class="form-group">
-        <label>Category</label>
-        <select id="pCat">
-          <option value="ssd">SSD & Storage</option>
-          <option value="phone">Phones</option>
-          <option value="laptop">Laptops</option>
-          <option value="audio">Audio</option>
-          <option value="accessories">Accessories</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Price (AED)</label>
-        <input type="text" id="pPrice" placeholder="e.g. 399">
-      </div>
-    </div>
-
-    <div class="row-2">
-      <div class="form-group">
-        <label>Old Price (Optional)</label>
-        <input type="text" id="pOldPrice" placeholder="e.g. 499">
-      </div>
-      <div class="form-group">
-        <label>Features (Comma separated)</label>
-        <input type="text" id="pFeatures" placeholder="1TB Capacity, USB-C, 600MB/s">
-      </div>
-    </div>
 
     <div class="form-group">
-      <label>Description</label>
-      <textarea id="pDesc" rows="2" placeholder="Product ki short detail..."></textarea>
-    </div>
-    
-    <div class="row-2">
-      <div class="form-group">
-        <label>Pros (Comma separated)</label>
-        <input type="text" id="pPros" placeholder="Fast, Durable">
-      </div>
-      <div class="form-group">
-        <label>Cons (Comma separated)</label>
-        <input type="text" id="pCons" placeholder="Expensive">
-      </div>
+      <label>Paste Details Here (Exactly this format)</label>
+      <textarea id="pDetails" placeholder="Category: SSD
+Price: 399
+Old Price: 499
+Features: 1TB, USB-C
+Description: Fast and durable SSD
+Pros: Fast, Durable
+Cons: Expensive"></textarea>
     </div>
   </div>
 
-  <!-- BOX 2 & 3: Affiliate aur Image -->
-  <div class="row-2">
-    <div class="box" style="margin-bottom: 0;">
-      <div class="box-title"><i class="fas fa-link"></i> Affiliate Link</div>
-      <div class="form-group" style="margin: 0;">
-        <input type="text" id="pLink" placeholder="https://link.amazon/...">
-      </div>
+  <!-- CHHOTA BOX: Affiliate & Image -->
+  <div class="box">
+    <div class="box-title"><i class="fas fa-image"></i> Affiliate & Image</div>
+    
+    <div class="form-group">
+      <label>Affiliate Link</label>
+      <input type="text" id="pLink" placeholder="https://link.amazon/...">
     </div>
 
-    <div class="box" style="margin-bottom: 0;">
-      <div class="box-title"><i class="fas fa-image"></i> Product Image</div>
+    <div class="form-group">
+      <label>Product Image</label>
       <div class="image-upload-area">
-        <label for="pImageFile" class="upload-btn">Choose Image</label>
+        <label for="pImageFile" class="upload-btn"><i class="fas fa-cloud-upload-alt"></i> Upload Image</label>
         <input type="file" id="pImageFile" accept="image/*" onchange="uploadImage()">
         <img id="imgPreview" class="image-preview" src="">
         <div id="uploadStatus">No image</div>
@@ -131,14 +90,13 @@
   <button class="btn-save" onclick="saveProduct()"><i class="fas fa-save"></i> Save & Generate Code</button>
 
   <div class="output-box" id="outputBox">
-    <h3>Aapka products.js Code Ready Hai:</h3>
+    <h3>Your products.js Code:</h3>
     <textarea id="outputCode" readonly></textarea>
     <button class="btn-copy" onclick="copyCode()"><i class="fas fa-copy"></i> Copy Full Code</button>
   </div>
 </div>
 
 <script>
-// 1. Password Check
 const adminPassword = "admin2026"; 
 let userPass = prompt("Enter Admin Password:");
 if (userPass !== adminPassword) {
@@ -146,7 +104,6 @@ if (userPass !== adminPassword) {
   throw new Error("Access Denied"); 
 }
 
-// 2. Image Upload
 const IMGBB_API_KEY = "43a63e76e1303f42bc6f0318c9ab1f15"; 
 
 function uploadImage() {
@@ -157,7 +114,7 @@ function uploadImage() {
   const formData = new FormData();
   formData.append("image", fileInput.files[0]);
 
-  statusDiv.innerHTML = "⏳...";
+  statusDiv.innerHTML = "⏳ Uploading...";
   statusDiv.style.color = "#f59e0b";
 
   fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
@@ -171,7 +128,7 @@ function uploadImage() {
       const preview = document.getElementById('imgPreview');
       preview.src = data.data.url;
       preview.style.display = 'block';
-      statusDiv.innerHTML = "✅ Done!";
+      statusDiv.innerHTML = "✅ Uploaded!";
       statusDiv.style.color = "#166534";
     } else {
       statusDiv.innerHTML = "❌ Failed";
@@ -180,31 +137,42 @@ function uploadImage() {
   });
 }
 
-// 3. Save & Generate Code
 function saveProduct() {
-  const name = document.getElementById('pName').value;
-  const cat = document.getElementById('pCat').value;
-  const price = document.getElementById('pPrice').value;
-  const oldPrice = document.getElementById('pOldPrice').value;
-  const link = document.getElementById('pLink').value;
+  const name = document.getElementById('pName').value.trim();
+  const rawText = document.getElementById('pDetails').value;
+  const link = document.getElementById('pLink').value.trim();
   const imageUrl = document.getElementById('pImageUrl').value;
-  const desc = document.getElementById('pDesc').value;
-  
-  const features = document.getElementById('pFeatures').value.split(',').map(s => `"${s.trim()}"`).join(', ');
-  const pros = document.getElementById('pPros').value.split(',').map(s => `"${s.trim()}"`).join(', ');
-  const cons = document.getElementById('pCons').value.split(',').map(s => `"${s.trim()}"`).join(', ');
 
-  if(!name || !price || !link || !imageUrl) {
-    alert("Please fill Name, Price, Link, and Upload Image.");
+  if(!name || !rawText || !link || !imageUrl) {
+    alert("Please fill Name, Details, Link, and Upload Image.");
     return;
   }
+
+  // Text ko alag alag nikalne ka logic (Smart Extract)
+  function getValue(key) {
+    const regex = new RegExp(key + ":\\s*(.*)", "i");
+    const match = rawText.match(regex);
+    return match ? match[1].trim() : "";
+  }
+
+  const category = getValue("Category").toLowerCase().replace(/[^a-z]/g, '') || "other";
+  const price = getValue("Price") || "0";
+  const oldPrice = getValue("Old Price") || "";
+  const features = getValue("Features");
+  const desc = getValue("Description");
+  const prosStr = getValue("Pros");
+  const consStr = getValue("Cons");
+
+  const featuresArray = features ? features.split(',').map(s => `"${s.trim()}"`).join(', ') : '""';
+  const prosArray = prosStr ? prosStr.split(',').map(s => `"${s.trim()}"`).join(', ') : '""';
+  const consArray = consStr ? consStr.split(',').map(s => `"${s.trim()}"`).join(', ') : '""';
 
   const randomId = Math.floor(Math.random() * 100000); 
 
   const newProduct = `  {
     id: ${randomId},
     name: "${name}",
-    category: "${cat}",
+    category: "${category}",
     price: "AED ${price}",
     oldPrice: "${oldPrice ? 'AED ' + oldPrice : ''}",
     rating: 4.5,
@@ -213,14 +181,13 @@ function saveProduct() {
     asin: "${link}",
     image: "${imageUrl}",
     description: "${desc}",
-    features: [${features}],
-    pros: [${pros}],
-    cons: [${cons}]
+    features: [${featuresArray}],
+    pros: [${prosArray}],
+    cons: [${consArray}]
   }`;
 
   let existingData = localStorage.getItem("qawwx_products");
   let productArray = existingData ? JSON.parse(existingData) : [];
-
   productArray.push(newProduct);
   localStorage.setItem("qawwx_products", JSON.stringify(productArray));
 
@@ -229,26 +196,22 @@ function saveProduct() {
   document.getElementById('outputCode').value = fullCode;
   document.getElementById('outputBox').style.display = 'block';
   
-  // Reset Form
+  // Reset
   document.getElementById('pName').value = '';
-  document.getElementById('pPrice').value = '';
-  document.getElementById('pOldPrice').value = '';
+  document.getElementById('pDetails').value = '';
   document.getElementById('pLink').value = '';
-  document.getElementById('pDesc').value = '';
-  document.getElementById('pFeatures').value = '';
-  document.getElementById('pPros').value = '';
-  document.getElementById('pCons').value = '';
   document.getElementById('imgPreview').style.display = 'none';
   document.getElementById('uploadStatus').innerHTML = 'No image';
+  document.getElementById('pImageUrl').value = '';
   
-  alert("✅ Saved! Ab 'Copy Full Code' dabayein aur products.js mein paste karein.");
+  alert("✅ Product Saved! Ab 'Copy Full Code' dabayein aur products.js mein paste karein.");
 }
 
 function copyCode() {
   const copyText = document.getElementById('outputCode');
   copyText.select();
   document.execCommand("copy");
-  alert("Code copy ho gaya! Ab products.js mein Ctrl+A karke Delete dabayein, aur yeh paste kar dein.");
+  alert("Code copied! Ab products.js mein Ctrl+A karke Delete dabayein, aur yeh paste kar dein.");
 }
 </script>
 </body>
