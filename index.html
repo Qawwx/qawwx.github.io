@@ -10,31 +10,66 @@
 </head>
 <body>
 
+<!-- Top Bar -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+    <span><i class="fas fa-truck"></i> Free Delivery on Amazon UAE Orders</span>
+    <span><i class="fas fa-shield-alt"></i> 100% Genuine Products</span>
+  </div>
+</div>
+
+<!-- Header -->
 <header class="site-header">
   <div class="container header-inner">
     <a href="index.html" class="logo">QAWWX</a>
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="What are you looking for?">
+    </div>
     <nav class="nav">
-      <a href="index.html">Home</a>
-      <a href="#deals">Deals</a>
-      <a href="#products">Products</a>
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="#deals"><i class="fas fa-fire"></i> Deals</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </nav>
   </div>
 </header>
 
-<section class="hero">
+<!-- Hero Banner (Emax Style) -->
+<section class="hero-banner">
   <div class="container">
-    <h1>Smart Buying Guides. Real Deals.</h1>
-    <p>Honest comparisons and hand-picked Amazon UAE deals — all in one place.</p>
-    <div class="search-wrap">
-      <input type="text" id="searchInput" placeholder="Search products, brands, categories...">
+    <div class="banner-content">
+      <h1>Big Friday Sale is Here!</h1>
+      <p>Up to 50% OFF on Top Electronics. Hand-picked Amazon UAE Deals.</p>
+      <a href="#products" class="banner-btn">Shop Now <i class="fas fa-arrow-right"></i></a>
     </div>
   </div>
 </section>
 
+<!-- Category Cards (Emax Style) -->
+<section class="category-section container">
+  <div class="category-grid">
+    <a href="#products" class="category-card" onclick="document.querySelector('[data-cat=\'phone\']').click(); return false;">
+      <img src="https://images.unsplash.com/photo-1598327105666-5b89351cb31b?auto=format&fit=crop&w=200&q=80" alt="Mobiles">
+      <h3>Mobiles & Tablets</h3>
+    </a>
+    <a href="#products" class="category-card" onclick="document.querySelector('[data-cat=\'laptop\']').click(); return false;">
+      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=200&q=80" alt="Laptops">
+      <h3>Laptops & PCs</h3>
+    </a>
+    <a href="#products" class="category-card" onclick="document.querySelector('[data-cat=\'audio\']').click(); return false;">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=200&q=80" alt="Audio">
+      <h3>Headphones & Audio</h3>
+    </a>
+    <a href="#products" class="category-card" onclick="document.querySelector('[data-cat=\'ssd\']').click(); return false;">
+      <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=200&q=80" alt="SSD">
+      <h3>SSD & Storage</h3>
+    </a>
+  </div>
+</section>
+
+<!-- Filter Buttons -->
 <section class="filters container">
-  <button class="filter-btn active" data-cat="all">All</button>
+  <button class="filter-btn active" data-cat="all">All Products</button>
   <button class="filter-btn" data-cat="ssd">SSD & Storage</button>
   <button class="filter-btn" data-cat="phone">Phones</button>
   <button class="filter-btn" data-cat="laptop">Laptops</button>
@@ -42,16 +77,20 @@
   <button class="filter-btn" data-cat="accessories">Accessories</button>
 </section>
 
-<section id="products" class="container">
+<!-- Products Grid -->
+<section id="products" class="container" style="margin-top: 20px;">
+  <h2 class="section-title">Featured Products</h2>
   <div id="productGrid" class="product-grid"></div>
   <p id="noResults" class="no-results" style="display:none;">No products match your search.</p>
 </section>
 
-<section id="deals" class="container deals-section" style="padding-top: 20px;">
-  <h2 class="section-title" id="dealsTitle">🔥 Today's Deals</h2>
+<!-- Deals Section -->
+<section id="deals" class="container deals-section" style="padding-top: 20px; padding-bottom: 60px;">
+  <h2 class="section-title">🔥 Today's Deals</h2>
   <div id="dealsGrid" class="product-grid"></div>
 </section>
 
+<!-- Footer -->
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-col">
@@ -89,8 +128,7 @@
   </div>
 </footer>
 
-<!-- Script tags with defer -->
-<script src="products.js" defer></script>
-<script src="app.js" defer></script>
+<script src="products.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
