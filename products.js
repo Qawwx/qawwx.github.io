@@ -189,12 +189,20 @@ const PRODUCTS = [
     pros: ["Very reliable", "Perfect for 4K"], cons: ["Needs good reader"]
   },
   {
-    id: 27, name: "SanDisk Portable SSD 1TB (V3)", category: "ssd", price: "AED 588", oldPrice: "AED 650", rating: 4.5, badge: "Everyday", deal: true, asin: "B0C59G4TLQ",
-    image: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=600&q=80",
-    description: "Simple, fast, and portable for everyday transfers.",
-    features: ["1TB Capacity", "800MB/s Read", "USB-C"],
-    pros: ["Great entry price", "Compact"], cons: ["Not as fast as Extreme"]
-  },
+  id: 27, // (Ya jo bhi ID aapke yahan ho)
+  name: "SanDisk Portable SSD 1TB (V3)",
+  category: "ssd",
+  price: "AED 588",
+  oldPrice: "AED 650",
+  rating: 4.5,
+  image: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=600&q=80",
+  asin: "B0H4H1SNMY", // <--- YEH NAYA ASIN DAALEIN
+  badge: "Everyday",
+  deal: true,
+  description: "Simple, fast, and portable for everyday transfers.",
+  features: ["1TB Capacity", "800MB/s Read", "USB-C"],
+  pros: ["Great entry price", "Compact"], cons: ["Not as fast as Extreme"]
+},
   {
     id: 28, name: "SanDisk Portable SSD 2TB (V3)", category: "ssd", price: "AED 731", oldPrice: "AED 850", rating: 4.5, badge: "Value", deal: true, asin: "B0C5SC2V95",
     image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80",
