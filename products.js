@@ -52,5 +52,40 @@ const PRODUCTS = [
       "Very expensive", 
       "Heavy"
     ]
+  },
+  {
+    id: 3,
+    name: "Soundcore by Anker Q20i Hybrid Active Noise Cancelling Headphones (Black)",
+    category: "audio",
+    price: "AED 149",
+    oldPrice: "AED 199",
+    rating: 4.5,
+    badge: "Budget King",
+    deal: true,
+    
+    // Aapka Affiliate Short Link
+    asin: "https://link.amazon/B0bevljac",
+    
+    // Aapki upload ki hui image
+    image: "h1.jpg",
+    
+    description: "Experience immersive sound with hybrid active noise cancellation. The Soundcore Q20i offers up to 40 hours of playtime and a comfortable, lightweight design perfect for daily commutes and travel.",
+    features: [
+      "Hybrid Active Noise Cancelling", 
+      "40-Hour ANC Playtime", 
+      "Hi-Res Certified Audio", 
+      "Customizable EQ via App",
+      "Built-in Microphones for Clear Calls"
+    ],
+    pros: [
+      "Unbeatable price for ANC", 
+      "Massive battery life", 
+      "Very comfortable to wear",
+      "Comes with a travel pouch"
+    ],
+    cons: [
+      "Build quality is mostly plastic", 
+      "Not as premium as Sony or Bose"
+    ]
   }
 ];
