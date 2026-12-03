@@ -8,30 +8,26 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
   body { background: #f8f9fa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .admin-container { max-width: 800px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-  .admin-container h2 { margin-bottom: 20px; color: #111; font-weight: 800; }
+  .admin-container { max-width: 700px; margin: 30px auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .admin-container h2 { margin-bottom: 20px; color: #111; font-weight: 800; text-align: center; }
   .form-group { margin-bottom: 15px; }
   .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: #333; }
   .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 0.95rem; outline: none; transition: border 0.2s; }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #e11d48; }
-  .form-row { display: flex; gap: 15px; flex-wrap: wrap; }
-  .form-row .form-group { flex: 1; min-width: 200px; }
-  
-  .btn-generate { background: #e11d48; color: #fff; border: none; padding: 15px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1rem; margin-top: 10px; transition: 0.2s; }
-  .btn-generate:hover { background: #be123c; }
-  
-  .output-box { margin-top: 30px; display: none; background: #1e1e1e; padding: 20px; border-radius: 12px; }
-  .output-box h3 { color: #fff; font-size: 1rem; margin-bottom: 10px; }
-  .output-box textarea { width: 100%; height: 250px; background: #000; color: #00ff00; font-family: monospace; padding: 15px; border-radius: 8px; border: 1px solid #333; font-size: 0.9rem; }
-  .btn-copy { background: #4c1d95; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; width: 100%; transition: 0.2s; }
-  .btn-copy:hover { background: #3b1475; }
   
   /* Image Upload Area */
-  .image-upload-area { border: 2px dashed #ddd; padding: 20px; text-align: center; border-radius: 8px; background: #fafafa; margin-bottom: 10px; position: relative; }
+  .image-upload-area { border: 2px dashed #ddd; padding: 15px; text-align: center; border-radius: 8px; background: #fafafa; margin-bottom: 10px; }
   .image-upload-area input[type="file"] { display: none; }
   .image-upload-area .upload-btn { display: inline-block; background: #111; color: #fff; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 600; }
-  .image-preview { max-width: 120px; max-height: 120px; display: none; border-radius: 8px; object-fit: contain; margin: 10px auto; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-  #uploadStatus { font-size: 0.85rem; margin-top: 10px; font-weight: bold; }
+  .image-preview { max-width: 100px; max-height: 100px; display: none; border-radius: 8px; object-fit: contain; margin: 10px auto; }
+  #uploadStatus { font-size: 0.85rem; margin-top: 5px; font-weight: bold; }
+
+  .btn-generate { background: #e11d48; color: #fff; border: none; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1rem; margin-top: 10px; transition: 0.2s; }
+  .btn-generate:hover { background: #be123c; }
+  
+  .output-box { margin-top: 25px; display: none; background: #1e1e1e; padding: 15px; border-radius: 12px; }
+  .output-box textarea { width: 100%; height: 200px; background: #000; color: #00ff00; font-family: monospace; padding: 10px; border-radius: 8px; border: 1px solid #333; font-size: 0.85rem; }
+  .btn-copy { background: #4c1d95; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; width: 100%; }
 </style>
 </head>
 <body>
@@ -46,80 +42,79 @@
 <div class="admin-container">
   <h2><i class="fas fa-box-open" style="color:#e11d48;"></i> Add New Product</h2>
   
+  <!-- 1. Basic Details -->
   <div class="form-group">
     <label>Product Name</label>
-    <input type="text" id="pName" placeholder="e.g. Apple iPhone 18 Pro Max">
+    <input type="text" id="pName" placeholder="SanDisk 1TB Portable SSD">
   </div>
   
-  <div class="form-row">
-    <div class="form-group">
-      <label>Category</label>
-      <select id="pCat">
-        <option value="ssd">SSD & Storage</option>
-        <option value="phone">Phones</option>
-        <option value="laptop">Laptops</option>
-        <option value="audio">Audio</option>
-        <option value="accessories">Accessories</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Price (AED)</label>
-      <input type="text" id="pPrice" placeholder="e.g. 5899">
-    </div>
-    <div class="form-group">
-      <label>Old Price (Optional)</label>
-      <input type="text" id="pOldPrice" placeholder="e.g. 6499">
-    </div>
-  </div>
-  
-  <div class="form-row">
-    <div class="form-group">
-      <label>Affiliate Link</label>
-      <input type="text" id="pLink" placeholder="https://link.amazon/...">
-    </div>
-    
-    <div class="form-group">
-      <label>Product Image</label>
-      <div class="image-upload-area">
-        <label for="pImageFile" class="upload-btn"><i class="fas fa-cloud-upload-alt"></i> Choose Image</label>
-        <input type="file" id="pImageFile" accept="image/*" onchange="uploadImage()">
-        <img id="imgPreview" class="image-preview" src="" alt="Preview">
-        <div id="uploadStatus"></div>
-      </div>
-      <input type="hidden" id="pImageUrl" value="">
-    </div>
+  <div class="form-group">
+    <label>Category</label>
+    <select id="pCat">
+      <option value="ssd">SSD & Storage</option>
+      <option value="phone">Phones</option>
+      <option value="laptop">Laptops</option>
+      <option value="audio">Audio</option>
+      <option value="accessories">Accessories</option>
+    </select>
   </div>
 
   <div class="form-group">
-    <label>Description (About this item)</label>
-    <textarea id="pDesc" rows="3" placeholder="Product ki detail likhein..."></textarea>
+    <label>Price (AED)</label>
+    <input type="text" id="pPrice" placeholder="399">
   </div>
   
   <div class="form-group">
-    <label>Features (Comma separated)</label>
-    <input type="text" id="pFeatures" placeholder="e.g. 512GB Storage, A20 Pro Chip, Burgundy Color">
+    <label>Old Price (Optional)</label>
+    <input type="text" id="pOldPrice" placeholder="499">
+  </div>
+
+  <!-- 2. Affiliate Link -->
+  <div class="form-group">
+    <label>Affiliate Link</label>
+    <input type="text" id="pLink" placeholder="https://link.amazon/...">
+  </div>
+
+  <!-- 3. Image Upload -->
+  <div class="form-group">
+    <label>Product Image</label>
+    <div class="image-upload-area">
+      <label for="pImageFile" class="upload-btn"><i class="fas fa-cloud-upload-alt"></i> Upload Image</label>
+      <input type="file" id="pImageFile" accept="image/*" onchange="uploadImage()">
+      <img id="imgPreview" class="image-preview" src="" alt="Preview">
+      <div id="uploadStatus"></div>
+    </div>
+    <input type="hidden" id="pImageUrl" value="">
+  </div>
+
+  <!-- 4. Description -->
+  <div class="form-group">
+    <label>Description</label>
+    <textarea id="pDesc" rows="3" placeholder="Product ki detail likhein..."></textarea>
   </div>
   
-  <div class="form-row">
-    <div class="form-group">
-      <label>Pros (Comma separated)</label>
-      <input type="text" id="pPros" placeholder="e.g. Fast, Durable">
-    </div>
-    <div class="form-group">
-      <label>Cons (Comma separated)</label>
-      <input type="text" id="pCons" placeholder="e.g. Expensive">
-    </div>
+  <!-- 5. Features, Pros, Cons -->
+  <div class="form-group">
+    <label>Features (Comma separated)</label>
+    <input type="text" id="pFeatures" placeholder="1TB Capacity, USB-C, 600MB/s">
+  </div>
+  
+  <div class="form-group">
+    <label>Pros (Comma separated)</label>
+    <input type="text" id="pPros" placeholder="Fast, Durable">
+  </div>
+
+  <div class="form-group">
+    <label>Cons (Comma separated)</label>
+    <input type="text" id="pCons" placeholder="Expensive">
   </div>
 
   <button class="btn-generate" onclick="generateCode()"><i class="fas fa-magic"></i> Generate Product Code</button>
 
   <div class="output-box" id="outputBox">
-    <h3>Naya Code Copy Karein:</h3>
+    <h3 style="color:white; font-size:1rem; margin-bottom:10px;">Copy this code:</h3>
     <textarea id="outputCode" readonly></textarea>
-    <button class="btn-copy" onclick="copyCode()"><i class="fas fa-copy"></i> Copy Code to Clipboard</button>
-    <p style="color: #aaa; font-size: 0.8rem; margin-top: 10px;">
-      <b>Note:</b> Is code ko copy karein. Ab aapko bar-bar products.js edit nahi karna padega, aap 10-15 products ke codes yahan generate karke ek saath products.js mein paste kar sakte hain.
-    </p>
+    <button class="btn-copy" onclick="copyCode()"><i class="fas fa-copy"></i> Copy to Clipboard</button>
   </div>
 </div>
 
@@ -127,16 +122,16 @@
 // ==========================================
 // 1. PASSWORD PROTECTION
 // ==========================================
-const adminPassword = "Admin1992"; // <--- APNA PASSWORD YAHAN BADLEIN
+const adminPassword = "QawwxAdmin2026"; // <--- APNA PASSWORD YAHAN BADLEIN
 
 let userPass = prompt("Enter Admin Password to access this page:");
 if (userPass !== adminPassword) {
-  document.body.innerHTML = "<h1 style='text-align:center; margin-top:50px; color:#e11d48; font-family:sans-serif;'>⛔ Access Denied. Incorrect Password.</h1>";
-  throw new Error("Access Denied"); // Page load hona rok deta hai
+  document.body.innerHTML = "<h1 style='text-align:center; margin-top:50px; color:#e11d48; font-family:sans-serif;'>⛔ Access Denied.</h1>";
+  throw new Error("Access Denied"); 
 }
 
 // ==========================================
-// 2. IMAGE UPLOAD LOGIC (IMGBB API)
+// 2. IMAGE UPLOAD (IMGBB API)
 // ==========================================
 const IMGBB_API_KEY = "43a63e76e1303f42bc6f0318c9ab1f15"; 
 
@@ -150,7 +145,7 @@ function uploadImage() {
   const formData = new FormData();
   formData.append("image", file);
 
-  statusDiv.innerHTML = "⏳ Uploading image... Please wait.";
+  statusDiv.innerHTML = "⏳ Uploading...";
   statusDiv.style.color = "#f59e0b";
 
   fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
@@ -167,21 +162,21 @@ function uploadImage() {
       preview.src = imageUrl;
       preview.style.display = 'block';
       
-      statusDiv.innerHTML = "✅ Image Uploaded Successfully!";
+      statusDiv.innerHTML = "✅ Uploaded!";
       statusDiv.style.color = "#166534";
     } else {
-      statusDiv.innerHTML = "❌ Upload Failed. Check API Key.";
+      statusDiv.innerHTML = "❌ Failed.";
       statusDiv.style.color = "#991b1b";
     }
   })
   .catch(error => {
-    statusDiv.innerHTML = "❌ Error: " + error.message;
+    statusDiv.innerHTML = "❌ Error.";
     statusDiv.style.color = "#991b1b";
   });
 }
 
 // ==========================================
-// 3. CODE GENERATOR LOGIC
+// 3. CODE GENERATOR
 // ==========================================
 function generateCode() {
   const name = document.getElementById('pName').value;
@@ -197,13 +192,12 @@ function generateCode() {
   const cons = document.getElementById('pCons').value.split(',').map(s => `"${s.trim()}"`).join(', ');
 
   if(!name || !price || !link || !imageUrl) {
-    alert("Please fill Product Name, Price, Affiliate Link, and Upload an Image first.");
+    alert("Please fill Name, Price, Link, and Upload Image.");
     return;
   }
 
   const randomId = Math.floor(Math.random() * 100000); 
 
-  // Code generate karna
   const code = `  {
     id: ${randomId},
     name: "${name}",
@@ -223,8 +217,6 @@ function generateCode() {
 
   document.getElementById('outputCode').value = code;
   document.getElementById('outputBox').style.display = 'block';
-  
-  // Auto scroll to output
   document.getElementById('outputBox').scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -232,7 +224,7 @@ function copyCode() {
   const copyText = document.getElementById('outputCode');
   copyText.select();
   document.execCommand("copy");
-  alert("Code copied successfully! Ab products.js mein paste karein.");
+  alert("Copied! Ab products.js mein paste karein.");
 }
 </script>
 </body>
