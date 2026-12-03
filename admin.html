@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — QAWWX</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .admin-container { max-width: 800px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+  .admin-container h2 { margin-bottom: 20px; color: #111; }
+  .form-group { margin-bottom: 15px; }
+  .form-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; }
+  .form-row { display: flex; gap: 15px; }
+  .form-row .form-group { flex: 1; }
+  .btn-generate { background: #e11d48; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1rem; margin-top: 10px; }
+  .btn-generate:hover { background: #be123c; }
+  .output-box { margin-top: 30px; display: none; }
+  .output-box textarea { width: 100%; height: 300px; background: #1e1e1e; color: #00ff00; font-family: monospace; padding: 15px; border-radius: 8px; border: none; }
+  .btn-copy { background: #111; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; width: 100%; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">QAWWX</a>
+    <nav class="nav"><a href="index.html">Back to Store</a></nav>
+  </div>
+</header>
+
+<div class="admin-container">
+  <h2>Add New Product</h2>
+  <div class="form-group">
+    <label>Product Name</label>
+    <input type="text" id="pName" placeholder="e.g. SanDisk 1TB Portable SSD">
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label>Category</label>
+      <select id="pCat">
+        <option value="ssd">SSD & Storage</option>
+        <option value="phone">Phones</option>
+        <option value="laptop">Laptops</option>
+        <option value="audio">Audio</option>
+        <option value="accessories">Accessories</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Price (AED)</label>
+      <input type="text" id="pPrice" placeholder="e.g. 588">
+    </div>
+    <div class="form-group">
+      <label>Old Price (Optional)</label>
+      <input type="text" id="pOldPrice" placeholder="e.g. 650">
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label>Affiliate Link</label>
+      <input type="text" id="pLink" placeholder="https://link.amazon/...">
+    </div>
+    <div class="form-group">
+      <label>Image File Name</label>
+      <input type="text" id="pImage" placeholder="e.g. ssd1.jpg">
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Description</label>
+    <textarea id="pDesc" rows="3" placeholder="Product description..."></textarea>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label>Features (Comma Separated)</label>
+      <input type="text" id="pFeatures" placeholder="e.g. 1TB Capacity, USB-C, 2m Drop">
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label>Pros (Comma Separated)</label>
+      <input type="text" id="pPros" placeholder="e.g. Fast, Durable">
+    </div>
+    <div class="form-group">
+      <label>Cons (Comma Separated)</label>
+      <input type="text" id="pCons" placeholder="e.g. Expensive">
+    </div>
+  </div>
+
+  <button class="btn-generate" onclick="generateCode()">Generate Product Code</button>
+
+  <div class="output-box" id="outputBox">
+    <h3>Yeh code copy karein aur products.js ke aakhir mein paste karein:</h3>
+    <textarea id="outputCode" readonly></textarea>
+    <button class="btn-copy" onclick="copyCode()">Copy to Clipboard</button>
+  </div>
+</div>
+
+<script>
+function generateCode() {
+  const name = document.getElementById('pName').value;
+  const cat = document.getElementById('pCat').value;
+  const price = document.getElementById('pPrice').value;
+  const oldPrice = document.getElementById('pOldPrice').value;
+  const link = document.getElementById('pLink').value;
+  const image = document.getElementById('pImage').value;
+  const desc = document.getElementById('pDesc').value;
+  
+  // Text ko list format mein convert karna
+  const features = document.getElementById('pFeatures').value.split(',').map(s => `"${s.trim()}"`).join(', ');
+  const pros = document.getElementById('pPros').value.split(',').map(s => `"${s.trim()}"`).join(', ');
+  const cons = document.getElementById('pCons').value.split(',').map(s => `"${s.trim()}"`).join(', ');
+
+  if(!name || !price || !link || !image) {
+    alert("Please fill all required fields (Name, Price, Link, Image)");
+    return;
+  }
+
+  // Code generate karna
+  const code = `  {
+    id: Date.now(), // Unique ID
+    name: "${name}",
+    category: "${cat}",
+    price: "AED ${price}",
+    oldPrice: "${oldPrice ? 'AED ' + oldPrice : ''}",
+    rating: 4.5,
+    badge: "New",
+    deal: true,
+    asin: "${link}",
+    image: "${image}",
+    description: "${desc}",
+    features: [${features}],
+    pros: [${pros}],
+    cons: [${cons}]
+  }`;
+
+  document.getElementById('outputCode').value = code;
+  document.getElementById('outputBox').style.display = 'block';
+}
+
+function copyCode() {
+  const copyText = document.getElementById('outputCode');
+  copyText.select();
+  document.execCommand("copy");
+  alert("Code copied! Now paste it at the end of products.js");
+}
+</script>
+</body>
+</html>
