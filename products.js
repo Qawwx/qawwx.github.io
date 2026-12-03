@@ -17,5 +17,40 @@ const PRODUCTS = [
     features: ["1TB Capacity", "Up to 1000MB/s Read", "USB-C Connectivity", "2m Drop Protection"],
     pros: ["Very fast speeds", "Pocket-sized", "Durable build"],
     cons: ["Premium price"]
+  },
+  {
+    id: 2,
+    name: "Apple iPhone 18 Pro Max 512GB (Burgundy)",
+    category: "phone",
+    price: "AED 5,999",
+    oldPrice: "AED 6,499",
+    rating: 4.9,
+    badge: "New Arrival",
+    deal: true,
+    
+    // Aapka Affiliate Short Link
+    asin: "https://link.amazon/B0ikVxcp8",
+    
+    // Aapki upload ki hui image
+    image: "i18pmb.jpg",
+    
+    description: "The ultimate iPhone experience with a stunning Burgundy finish. Features the powerful A20 Pro chip, a professional-grade camera system, and all-day battery life.",
+    features: [
+      "512GB Storage", 
+      "6.9-inch ProMotion Display", 
+      "A20 Pro Chip", 
+      "Burgundy Titanium Finish",
+      "Advanced Pro Camera System"
+    ],
+    pros: [
+      "Stunning Burgundy color", 
+      "Incredible performance", 
+      "Top-tier camera", 
+      "Premium build quality"
+    ],
+    cons: [
+      "Very expensive", 
+      "Heavy"
+    ]
   }
 ];
