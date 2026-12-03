@@ -1,18 +1,23 @@
 const PRODUCTS = [
   {
     id: 1,
-    name: "SanDisk 1TB Portable SSD (Up to 1000MB/s)",
+    name: "SanDisk 1TB Portable SSD",
     category: "ssd",
     price: "AED 588",
     oldPrice: "AED 650",
-    rating: 4.5,
-    image: "https://m.media-amazon.com/images/I/61fJfJ4V9kL._AC_SL1500_.jpg",
-    asin: "B0H4H1SNMY",
-    badge: "New Model",
+    rating: 4.8,
+    badge: "Best Seller",
     deal: true,
-    description: "Get up to 1000MB/s read speeds with this pocket-sized, durable portable SSD. Up to 2-meter drop protection.",
-    features: ["1TB Capacity", "Up to 1000MB/s Read", "USB-C", "2m Drop Protection"],
-    pros: ["Very fast", "Pocket-sized", "Durable"],
+    
+    // Yahan aapka Amazon Affiliate Short Link hai
+    asin: "https://link.amazon/B085zzfXp",
+    
+    // SanDisk ki asli image
+    image: "https://m.media-amazon.com/images/I/61fJfJ4V9kL._AC_SL1500_.jpg",
+    
+    description: "Get up to 1000MB/s read speeds with this pocket-sized, durable portable SSD. Features up to 2-meter drop protection.",
+    features: ["1TB Capacity", "Up to 1000MB/s Read", "USB-C Connectivity", "2m Drop Protection"],
+    pros: ["Very fast speeds", "Pocket-sized", "Durable build"],
     cons: ["Premium price"]
   }
 ];
