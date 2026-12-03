@@ -223,13 +223,22 @@ const PRODUCTS = [
     features: ["4TB Capacity", "1050MB/s Read", "IP65 Rated"],
     pros: ["Huge capacity", "Rugged"], cons: ["Expensive"]
   },
-  {
-    id: 32, name: "SanDisk Extreme PRO 1TB", category: "ssd", price: "AED 700", oldPrice: "AED 850", rating: 4.6, badge: "Pro Speed", deal: true, asin: "B08GV4YYV7",
-    image: "https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=600&q=80",
-    description: "Professional-grade storage with 2000MB/s speeds.",
-    features: ["1TB Capacity", "2000MB/s R/W", "USB 3.2 Gen 2x2"],
-    pros: ["Blazing fast", "Premium build"], cons: ["Requires USB 3.2 port"]
-  },
+{
+  id: 32,
+  name: "SanDisk Portable SSD 2TB (V3)",
+  category: "ssd",
+  price: "AED 731",
+  oldPrice: "AED 850",
+  rating: 4.5,
+  image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80",
+  asin: "B0C5JNWF58", /* <-- Yeh aapka naya ASIN hai */
+  badge: "Value",
+  deal: true,
+  description: "2TB of portable storage at a great price. Perfect for laptops and consoles.",
+  features: ["2TB Capacity", "Up to 800MB/s Read", "USB-C", "Shock Resistant"],
+  pros: ["Affordable 2TB", "Good for backups", "Slim design"],
+  cons: ["Average speed", "No encryption mentioned"]
+},
   {
     id: 33, name: "SanDisk Extreme PRO 2TB", category: "ssd", price: "AED 1,547", oldPrice: "AED 1,800", rating: 4.5, badge: "Creator Pick", deal: true, asin: "B08GV4YYV7",
     image: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=600&q=80",
