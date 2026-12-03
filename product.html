@@ -15,15 +15,11 @@
   .price-box { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
   .price { font-size: 2rem; color: #e11d48; font-weight: 800; margin-right: 10px; }
   .old-price { font-size: 1.1rem; color: #999; text-decoration: line-through; }
-  
   .section-title { font-size: 1.2rem; color: #111; margin: 20px 0 12px 0; padding-bottom: 6px; border-bottom: 1px solid #eee; }
-  
   .desc-text { color: #444; font-size: 1rem; line-height: 1.6; margin-bottom: 15px; }
-  
   .list-group { list-style: none; padding: 0; margin: 0; }
   .list-group li { padding: 6px 0 6px 24px; position: relative; font-size: 0.95rem; color: #444; }
   .list-group.features li::before { content: '✓'; color: #4c1d95; position: absolute; left: 0; font-weight: bold; }
-  
   .pros-cons { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 10px; }
   .pc-box { flex: 1; min-width: 200px; padding: 15px; border-radius: 8px; }
   .pros-box { background: #f0fdf4; border: 1px solid #bbf7d0; }
@@ -34,10 +30,8 @@
   .pc-box .list-group li { border-bottom: none; padding: 4px 0 4px 20px; }
   .pros-box .list-group li::before { content: '✔'; color: #166534; position: absolute; left: 0; font-weight: bold; }
   .cons-box .list-group li::before { content: '✖'; color: #991b1b; position: absolute; left: 0; font-weight: bold; }
-  
   .buy-sticky { background: #111; color: white; padding: 15px 25px; border-radius: 8px; text-decoration: none; font-size: 1.1rem; font-weight: 700; display: block; text-align: center; transition: 0.2s; margin-top: 25px; }
   .buy-sticky:hover { background: #4c1d95; }
-  
   @media (max-width: 768px) {
     .product-image-box { position: relative; top: 0; }
     .product-info-box h1 { font-size: 1.5rem; }
@@ -75,18 +69,25 @@
     const product = PRODUCTS.find(p => p.id === productId);
     if (product) {
       document.title = product.name + " — QAWWX";
-      const amazonUrl = `https://www.amazon.ae/dp/${product.asin}?tag=qawwx-21`;
+      
+      // YAHAN SHORT LINK KA LOGIC HAI
+      let amazonUrl = "";
+      if (product.asin && product.asin.startsWith("http")) {
+        amazonUrl = product.asin; // Agar short link hai toh direct use karo
+      } else {
+        amazonUrl = `https://www.amazon.ae/dp/${product.asin}?tag=qawwx-21`; // Warna ASIN se banao
+      }
       
       const featuresHTML = product.features.map(f => `<li>${f}</li>`).join('');
       const prosHTML = product.pros.map(p => `<li>${p}</li>`).join('');
       const consHTML = product.cons.map(c => `<li>${c}</li>`).join('');
       
-      // UPDATED DEFAULT TEXT
       const descText = product.description || "Explore the full specifications, key features, and in-depth analysis of this product. Our team has carefully reviewed this item to help you make the best buying decision.";
+      const imageUrl = product.image ? product.image : 'https://via.placeholder.com/400x400?text=No+Image';
 
       container.innerHTML = `
         <div class="product-image-box">
-          <img src="${product.image}" alt="${product.name}">
+          <img src="${imageUrl}" alt="${product.name}">
         </div>
         <div class="product-info-box">
           <h1>${product.name}</h1>
