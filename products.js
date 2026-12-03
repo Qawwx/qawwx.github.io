@@ -9,10 +9,10 @@ const PRODUCTS = [
     badge: "Best Seller",
     deal: true,
     
-    // Yahan aapka Amazon Affiliate Short Link hai
-    asin: "https://link.amazon/B085zzfXp",
+    // Yahan aapka Affiliate Short Link hai
+    asin: "https://link.amazon/B0es2KNlZ",
     
-    // SanDisk ki asli image
+    // Image (Agar asli image download karke GitHub par upload ki hai, toh yahan uska naam likhein, jaise "ssd.jpg")
     image: "https://m.media-amazon.com/images/I/61fJfJ4V9kL._AC_SL1500_.jpg",
     
     description: "Get up to 1000MB/s read speeds with this pocket-sized, durable portable SSD. Features up to 2-meter drop protection.",
